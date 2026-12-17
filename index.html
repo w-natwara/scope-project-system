@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ขอบเขตปริญญานิพนธ์ ระบบติดตามโครงงาน</title>
-<meta name="claude:search" content="เว็บไซต์นำเสนอขอบเขตปริญญานิพนธ์แบบหน้าเดียว เรื่องระบบสารสนเทศเพื่อการตรวจสอบและติดตามการจัดทำโครงงานของนักศึกษาปริญญาตรี มีเมนูนำทาง โหมดนำเสนอเต็มจอ ไทม์ไลน์ 6 ขั้นตอน การประเมินความก้าวหน้า 25/50/75/100 พร้อมเครื่องคำนวณคะแนน แผนภาพฐานข้อมูล สถาปัตยกรรมระบบ ภาพหน้าจอต้นแบบ และตารางความครอบคลุมขอบเขต โทนสีกรมท่าและม่วง คล้ายสไลด์นำเสนอวิทยานิพนธ์แบบโต้ตอบ">
+<meta name="claude:search" content="เว็บไซต์นำเสนอขอบเขตปริญญานิพนธ์แบบหน้าเดียว เรื่องระบบสารสนเทศเพื่อการตรวจสอบและติดตามการจัดทำโครงงานของนักศึกษาปริญญาตรี มีเมนูนำทาง โหมดนำเสนอเต็มจอ ไทม์ไลน์ 6 ขั้นตอน การประเมินความก้าวหน้า 25/50/75/100 พร้อมเครื่องคำนวณคะแนน แผนภาพฐานข้อมูล สถาปัตยกรรมระบบ ภาพหน้าจอจากเว็บไซต์ระบบจริง และตารางความครอบคลุมขอบเขต โทนสีกรมท่าและม่วง คล้ายสไลด์นำเสนอวิทยานิพนธ์แบบโต้ตอบ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -78,7 +78,8 @@
       <span class="tag t-doc">D2 การวิเคราะห์ความต้องการ</span>
       <span class="tag t-doc">D3 การออกแบบฐานข้อมูล</span>
       <span class="tag t-doc">D4 ปริญญานิพนธ์ บทที่ 1–2</span>
-      <span class="tag t-ui">P ซอร์สโค้ดต้นแบบ</span>
+      <span class="tag t-ui">W เว็บไซต์ระบบที่ deploy</span>
+      <span class="tag t-ui">P ซอร์สโค้ดใน GitHub</span>
     </div>
 
     <div class="grid g3" id="problems"></div>
@@ -146,9 +147,9 @@
     <p class="src" style="margin-top:-24px"><b>ที่มา:</b> D1 ข้อ 4 · D4 หัวข้อ 1.2 — ข้อ 2 และ 3 ยังไม่พบหลักฐานการประเมินในเอกสารที่ได้รับ (บทที่ 3 ขึ้นไปยังไม่ได้แนบมา)</p>
 
     <h3>ฟังก์ชันตามบทบาท (Role-based Scope)</h3>
-    <p>รายการด้านล่างคือฟังก์ชันที่กำหนดไว้ในเอกสาร แต่ละรายการมีป้ายบอกผลการตรวจในซอร์สโค้ดต้นแบบ เพื่อแยก “สิ่งที่ระบุในขอบเขต” ออกจาก “สิ่งที่พบในระบบ”</p>
+    <p>รายการด้านล่างคือฟังก์ชันที่กำหนดไว้ในเอกสาร แต่ละรายการมีป้ายบอกผลการตรวจในเว็บไซต์ระบบจริง (เข้าด้วยโหมดสาธิต วันที่ 17 ธ.ค. 2569) เพื่อแยก “สิ่งที่ระบุในขอบเขต” ออกจาก “สิ่งที่พบในระบบ”</p>
     <div class="legend">
-      <span class="tag t-ui">พบหน้าจอ</span><span class="tag t-q">พบบางส่วน / ต่างจากเอกสาร</span><span class="tag t-no">ไม่พบในต้นแบบ</span>
+      <span class="tag t-ok">ทดสอบแล้ว</span><span class="tag t-ui">พบว่าพัฒนาแล้ว</span><span class="tag t-q">พบบางส่วน / ต่างจากเอกสาร</span><span class="tag t-no">ไม่พบในระบบ</span>
     </div>
     <div class="roles" id="roles"></div>
     <p class="src"><b>ที่มา:</b> D4 หัวข้อ 1.3.1–1.3.3 · D2 ตาราง 1–3 · ผลตรวจจาก P (ดูรายละเอียดหัวข้อ “ความครอบคลุม”)</p>
@@ -287,20 +288,20 @@
       <p>D1 ข้อ 5.2.5 ระบุให้จำแนก “กลุ่มผลงานดี” และ “กลุ่มเสี่ยง” แต่ไม่ระบุเกณฑ์หรือจำนวนระดับ แบบฐานข้อมูลจึงใช้ enum <code>GOOD / NORMAL / AT_RISK</code> ชั่วคราว และไม่ฝังสูตรไว้ในโครงสร้าง (D3 ข้อ 7.3, 10.1 ข้อ 7; D4 2.4.4) <b>เกณฑ์ต้องยืนยันกับอาจารย์ที่ปรึกษาและภาควิชาก่อนพัฒนาส่วน Prediction</b> หน้านี้จึงไม่แสดงเกณฑ์ Low / Medium / High เป็นข้อสรุปของปริญญานิพนธ์</p>
     </div>
 
-    <h3 style="margin-top:36px">ตัวชี้วัดบน Dashboard: แหล่งข้อมูลและสิ่งที่พบในต้นแบบ</h3>
+    <h3 style="margin-top:36px">ตัวชี้วัดบน Dashboard: แหล่งข้อมูลและสิ่งที่พบในระบบจริง</h3>
     <div class="scroll"><table class="cov stack" id="dashTable"></table></div>
 
-    <h3 style="margin-top:36px">ภาพหน้าจอ Dashboard จากซอร์สโค้ดต้นแบบ</h3>
+    <h3 style="margin-top:36px">ภาพหน้าจอ Dashboard จากเว็บไซต์ระบบจริง (โหมดสาธิต)</h3>
     <div class="grid g3">
-      <figure class="shot"><img src="assets/screens/instructor-weekly-progress.jpg" alt="Weekly Progress Dashboard ของอาจารย์" loading="lazy"><figcaption>Weekly Progress Dashboard (อาจารย์) — ข้อมูลจำลอง</figcaption></figure>
-      <figure class="shot"><img src="assets/screens/instructor-risk-score.jpg" alt="Risk Score Dashboard ของอาจารย์" loading="lazy"><figcaption>Risk Score Dashboard (อาจารย์) — ข้อมูลจำลอง</figcaption></figure>
-      <figure class="shot"><img src="assets/screens/instructor-analytics.jpg" alt="หน้า Learning Analytics ของอาจารย์" loading="lazy"><figcaption>Learning Analytics (อาจารย์) — ข้อมูลจำลอง</figcaption></figure>
+      <figure class="shot"><img src="assets/screens/student.jpg" alt="Dashboard ของนักศึกษา" loading="lazy"><figcaption>ภาพรวมของนักศึกษา — ขั้นตอน 12 ขั้น การส่งงาน คะแนนแยกผู้ตรวจ</figcaption></figure>
+      <figure class="shot"><img src="assets/screens/instructor.jpg" alt="Dashboard ของอาจารย์" loading="lazy"><figcaption>Dashboard อาจารย์ — ยังใช้ข้อมูลจำลองชุดเดิม 32 คน</figcaption></figure>
+      <figure class="shot"><img src="assets/screens/instructor-analytics.jpg" alt="หน้า Learning Analytics ของอาจารย์" loading="lazy"><figcaption>Learning Analytics (อาจารย์) — ข้อมูลจำลองชุดเดิม</figcaption></figure>
     </div>
     <div class="note bad">
-      <h4>ข้อสังเกต: เกณฑ์ความเสี่ยงในต้นแบบไม่มีที่มาจากเอกสาร</h4>
-      <p>ซอร์สโค้ดต้นแบบ (<code>src/utils/calculations.ts</code>) คำนวณ Risk Score จากน้ำหนัก ความก้าวหน้ารายสัปดาห์ 40% · การนำเสนอ 30% · การส่งงานตรงเวลา 15% · คุณภาพเนื้อหา 10% · การสื่อสาร 5% และตัดระดับ Low ≥ 80, Medium ≥ 60, High &lt; 60 พร้อมกฎเพิ่มระดับ 4 ข้อ ค่าทั้งหมดนี้ <b>ไม่ปรากฏใน D1–D4</b> และใช้คะแนนรายสัปดาห์เต็ม 30 ซึ่งต่างจากสูตร 25/50/75/100 ในเอกสาร ควรนำเสนอเป็น “ต้นแบบเพื่อหารือ” และยืนยันเกณฑ์ก่อนพัฒนาต่อ</p>
+      <h4>ข้อสังเกต: เกณฑ์ความเสี่ยงในระบบไม่มีที่มาจากเอกสาร</h4>
+      <p>เว็บไซต์ระบบจริงและซอร์สโค้ด (<code>src/utils/calculations.ts</code>) คำนวณ Risk Score จากน้ำหนัก ความก้าวหน้ารายสัปดาห์ 40% · การนำเสนอ 30% · การส่งงานตรงเวลา 15% · คุณภาพเนื้อหา 10% · การสื่อสาร 5% และตัดระดับ Low ≥ 80, Medium ≥ 60, High &lt; 60 พร้อมกฎเพิ่มระดับ 4 ข้อ ค่าทั้งหมดนี้ <b>ไม่ปรากฏใน D1–D4</b> และใช้คะแนนรายสัปดาห์เต็ม 30 ซึ่งต่างจากสูตร 25/50/75/100 ในเอกสาร ควรนำเสนอเป็น “ต้นแบบเพื่อหารือ” และยืนยันเกณฑ์ก่อนพัฒนาต่อ ในเว็บไซต์จริง หน้า Dashboard และ Learning Analytics ของอาจารย์ยังคำนวณจากข้อมูลจำลองชุดเดิม (นักศึกษา 32 คน) ไม่ได้ใช้ข้อมูลจากขั้นตอน 12 ขั้นที่พัฒนาใหม่</p>
     </div>
-    <p class="src"><b>ที่มา:</b> D2 ส่วน Learning Analytics ของนักศึกษาและอาจารย์ · D3 ข้อ 5.36–5.37, 7.3 · D4 2.4.3–2.4.6 · P <code>calculations.ts</code></p>
+    <p class="src"><b>ที่มา:</b> D2 ส่วน Learning Analytics ของนักศึกษาและอาจารย์ · D3 ข้อ 5.36–5.37, 7.3 · D4 2.4.3–2.4.6 · W หน้า /instructor และ /instructor/analytics · P <code>calculations.ts</code></p>
   </div>
 </section>
 
@@ -366,15 +367,15 @@
 <!-- ============ 08 ARCHITECTURE ============ -->
 <section class="band" id="architecture" data-title="เทคโนโลยีและสถาปัตยกรรม">
   <div class="wrap">
-    <h2>สถาปัตยกรรมตามเอกสาร เทียบกับสิ่งที่พบในต้นแบบ</h2>
-    <p class="lead">เว็บแอปพลิเคชันที่เข้าใช้ผ่านเบราว์เซอร์โดยไม่ต้องติดตั้งโปรแกรม แบ่ง 3 บทบาท แต่ละบทบาทมีเมนูและสิทธิ์ต่างกัน ด้านบนของแผนภาพคือสถาปัตยกรรมเป้าหมายตามเอกสาร ด้านล่างคือสิ่งที่ซอร์สโค้ดต้นแบบทำงานจริงในปัจจุบัน</p>
-    <div class="scroll card" style="padding:8px"><svg class="arch" id="arch" viewBox="0 0 1200 470" role="img" aria-label="System Architecture Diagram"></svg></div>
+    <h2>สถาปัตยกรรมตามเอกสาร เทียบกับระบบที่ deploy จริง</h2>
+    <p class="lead">เว็บแอปพลิเคชันที่เข้าใช้ผ่านเบราว์เซอร์โดยไม่ต้องติดตั้งโปรแกรม แบ่ง 3 บทบาท แต่ละบทบาทมีเมนูและสิทธิ์ต่างกัน ด้านบนของแผนภาพคือสถาปัตยกรรมเป้าหมายตามเอกสาร ด้านล่างคือสิ่งที่พบในไฟล์ JavaScript ที่เว็บไซต์ระบบจริงส่งมาให้เบราว์เซอร์ (ตรวจ 17 ธ.ค. 2569)</p>
+    <div class="scroll card" style="padding:8px"><svg class="arch" id="arch" viewBox="0 0 1200 492" role="img" aria-label="System Architecture Diagram"></svg></div>
     <div class="legend" style="margin-top:12px">
-      <span class="tag t-ok">ยืนยันจากซอร์สโค้ด</span><span class="tag t-doc">ระบุในเอกสาร ยังไม่พบในซอร์สโค้ด</span><span class="tag t-q">ยังต้องตรวจสอบ</span>
+      <span class="tag t-ok">ยืนยันจากเว็บไซต์ที่ deploy</span><span class="tag t-doc">ระบุในเอกสาร ไม่พบในระบบที่ deploy</span><span class="tag t-q">ยังต้องตรวจสอบ</span>
     </div>
     <h3 style="margin-top:28px">เทคโนโลยีแยกตามชั้น</h3>
     <div class="scroll"><table class="tech" id="techTable"></table></div>
-    <p class="src"><b>ที่มา:</b> D1 ข้อ 5.4 · D4 1.3.4 · D3 ข้อ 5–6, 10.3 · P <code>package.json</code>, <code>App.tsx</code>, <code>AuthContext.tsx</code> — ไม่ระบุเทคโนโลยีจากรูปลักษณ์เว็บไซต์</p>
+    <p class="src"><b>ที่มา:</b> D1 ข้อ 5.4 · D4 1.3.4 · D3 ข้อ 5–6, 10.3 · W ไฟล์ <code>index-BfhAAHgi.js</code> ที่ deploy (ค่าตั้งค่า Firebase, ชื่อ collection, ตัวแปร VITE_VERCEL_*) · P <code>package.json</code> — ไม่ระบุเทคโนโลยีจากรูปลักษณ์เว็บไซต์</p>
   </div>
 </section>
 
@@ -384,7 +385,7 @@
     <h2>สาธิตหน้าจอแยกตาม 3 บทบาท</h2>
     <div class="note">
       <h4>แหล่งที่มาของภาพและข้อจำกัด</h4>
-      <p>สภาพแวดล้อมที่ใช้จัดทำหน้านี้ <b>เข้าถึงเว็บไซต์ projectseminar-three.vercel.app ไม่ได้</b> (เครือข่ายถูกปิดกั้น) ภาพทั้งหมดจึงได้จากการ build และเปิดซอร์สโค้ดใน repository <code>w-natwara/project-seminar</code> (commit <code>ecdd9d2</code>, 15 ก.ย. 2569) บนเครื่องท้องถิ่น ภาพไม่ได้ถูกตกแต่ง แต่ยังไม่ได้ยืนยันว่าตรงกับเวอร์ชันที่ deploy อยู่ ข้อมูลในทุกหน้าจอมาจากไฟล์ <code>src/data/mockData.ts</code> (ข้อมูลจำลอง) และการเข้าสู่ระบบตรวจกับบัญชีทดลองในโค้ด ไม่มี Back-end หรือฐานข้อมูล</p>
+      <p>ภาพทั้งหมดถ่ายจาก <b>เว็บไซต์ระบบจริง projectseminar-three.vercel.app</b> เมื่อ 17 ธ.ค. 2569 โดยเข้าด้วยปุ่ม “เข้าสู่ระบบด่วน (Demo)” ของหน้า Login ภาพไม่ได้ถูกตกแต่ง ข้อมูลในภาพเป็น <b>ข้อมูลสาธิต</b> ที่ระบบสร้างและเก็บไว้ใน localStorage ของเบราว์เซอร์ ไม่ใช่ข้อมูลนักศึกษาจริง ระหว่างใช้โหมดสาธิตไม่มีการส่งข้อมูลออกนอกเว็บไซต์ จึงยังไม่ได้ทดสอบการทำงานกับบัญชีจริงที่เก็บข้อมูลใน Cloud Firestore การทดสอบที่ทำ: เปิดทุกเมนูของ 3 บทบาท และกรอกผลตรวจรอบ 25% (ผ่าน 2 จาก 3 หัวข้อ) ระบบคำนวณ 16.67 คะแนนถูกต้อง ส่วนการบันทึกผลในโหมดสาธิตยังไม่ถูกบันทึกเมื่อกลุ่มยังไม่ได้ส่งงานรอบนั้น จึงยังไม่ได้ทดสอบวงจรส่ง–ตรวจ–แก้ไขครบ</p>
     </div>
     <div class="rtabs" role="tablist" id="roleTabs" aria-label="เลือกบทบาท"></div>
     <div class="screens">
@@ -398,10 +399,10 @@
 <section class="band" id="coverage" data-title="ความครอบคลุมของขอบเขต">
   <div class="wrap">
     <h2>ความครอบคลุมของขอบเขต: เอกสาร → ฟังก์ชัน → หลักฐาน</h2>
-    <p class="lead">ตารางนี้ไล่ทุกข้อขอบเขตใน D4 หัวข้อ 1.3 (ฉบับล่าสุดที่ขยายจาก D1) ไปยังฟังก์ชัน ผู้ใช้ ผลลัพธ์ และหลักฐานในซอร์สโค้ดต้นแบบ <b>ผลสรุปคือยังสรุปไม่ได้ว่าปริญญานิพนธ์ครอบคลุมครบทุกขอบเขต</b> เพราะต้นแบบปัจจุบันเป็นส่วนหน้าจอที่ใช้ข้อมูลจำลอง และยังไม่พบหลายกระบวนการหลัก</p>
+    <p class="lead">ตารางนี้ไล่ทุกข้อขอบเขตใน D4 หัวข้อ 1.3 (ฉบับล่าสุดที่ขยายจาก D1) ไปยังฟังก์ชัน ผู้ใช้ ผลลัพธ์ และหลักฐานในเว็บไซต์ระบบจริง <b>ผลสรุปคือพบว่าพัฒนากระบวนการหลักครบ 12 ขั้นแล้ว แต่ยังสรุปไม่ได้ว่าครอบคลุมครบทุกขอบเขต</b> เพราะตรวจได้เฉพาะในโหมดสาธิต บางหน้ายังใช้ข้อมูลจำลองชุดเดิม และเทคโนโลยีฝั่งเซิร์ฟเวอร์ต่างจากเอกสาร</p>
     <div class="legend" id="covLegend"></div>
     <div class="sumbar" id="covBar" aria-hidden="true"></div>
-    <div class="note info"><p><b>นิยามสถานะ</b> — <b>ระบุไว้ในขอบเขต</b>: ทุกแถวในตาราง · <b>พบหน้าจอต้นแบบ</b>: มีหน้าจอและการแสดงผลในซอร์สโค้ด แต่ใช้ข้อมูลจำลอง · <b>พบบางส่วน</b>: พบเพียงบางฟังก์ชันของข้อนั้น หรือพบในรูปแบบที่ต่างจากเอกสาร · <b>ทำงานได้จริง</b>: ยืนยันการทำงานด้วยการทดสอบจริง · <b>ยังตรวจสอบไม่ได้</b>: ไม่มีหลักฐานพอให้ตัดสิน · <b>ไม่พบในต้นแบบ</b>: ค้นซอร์สโค้ด commit <code>ecdd9d2</code> แล้วไม่พบ (อาจมีในเวอร์ชันที่ deploy ซึ่งยังเข้าถึงไม่ได้)</p></div>
+    <div class="note info"><p><b>นิยามสถานะ</b> — <b>ระบุไว้ในขอบเขต</b>: ทุกแถวในตาราง · <b>ทำงานได้จริง</b>: ทดสอบการทำงานแล้วได้ผลถูกต้อง · <b>พบว่าพัฒนาแล้ว</b>: มีหน้าจอและการทำงานในเว็บไซต์จริง (โหมดสาธิต) แต่ยังไม่ได้ทดสอบครบวงจรด้วยบัญชีจริง · <b>พบบางส่วน</b>: พบเพียงบางฟังก์ชันของข้อนั้น หรือพบในรูปแบบที่ต่างจากเอกสาร · <b>ยังตรวจสอบไม่ได้</b>: ไม่มีหลักฐานพอให้ตัดสิน · <b>ไม่พบในระบบ</b>: เปิดทุกเมนูและค้นในไฟล์ที่ deploy แล้วไม่พบ</p></div>
     <div class="filt" id="covFilt" role="group" aria-label="กรองตามสถานะ"></div>
     <div class="scroll"><table class="cov stack" id="covTable"></table></div>
 
@@ -416,7 +417,7 @@
   <div class="wrap grid g2">
     <div>
       <h4>แหล่งข้อมูลที่ใช้</h4>
-      <p>D1 แบบเสนอโครงร่างปริญญานิพนธ์ (Final-01) · D2 การวิเคราะห์ความต้องการของผู้ใช้ — อาจารย์ นักศึกษา และเจ้าหน้าที่ · D3 การออกแบบฐานข้อมูล · D4 ปริญญานิพนธ์ บทที่ 1–2 · P ซอร์สโค้ด <a href="https://github.com/w-natwara/project-seminar" target="_blank" rel="noopener">w-natwara/project-seminar</a> commit ecdd9d2 · W <a href="https://projectseminar-three.vercel.app" target="_blank" rel="noopener">projectseminar-three.vercel.app</a> (ยังไม่ได้ตรวจโดยตรง)</p>
+      <p>D1 แบบเสนอโครงร่างปริญญานิพนธ์ (Final-01) · D2 การวิเคราะห์ความต้องการของผู้ใช้ — อาจารย์ นักศึกษา และเจ้าหน้าที่ · D3 การออกแบบฐานข้อมูล · D4 ปริญญานิพนธ์ บทที่ 1–2 · W <a href="https://projectseminar-three.vercel.app" target="_blank" rel="noopener">projectseminar-three.vercel.app</a> (ตรวจ 17 ธ.ค. 2569 ด้วยโหมดสาธิต) · P ซอร์สโค้ด <a href="https://github.com/w-natwara/project-seminar" target="_blank" rel="noopener">w-natwara/project-seminar</a> commit ecdd9d2 (เก่ากว่าเวอร์ชันที่ deploy)</p>
     </div>
     <div>
       <h4>เอกสารอ้างอิงในหลักการและเหตุผล</h4>

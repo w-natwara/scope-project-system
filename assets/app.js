@@ -631,6 +631,7 @@ $('#issuesMore').innerHTML = issues.slice(5).map((x, i) => issueHtml(x, i + 5)).
 
 /* ---------- navigation, presentation, misc ---------- */
 const secs = $$('main > section');
+secs.forEach(s => { const h = s.querySelector('h2'); if (h) h.insertAdjacentHTML('beforebegin', `<span class="kicker">${esc(s.dataset.title)}</span>`); });
 const navLinks = $$('#nav a');
 const navFor = id => id === 'overview-2' ? 'overview' : id;
 let cur = 0;

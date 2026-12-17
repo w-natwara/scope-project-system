@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ขอบเขตปริญญานิพนธ์ ระบบติดตามโครงงาน</title>
-<meta name="claude:search" content="เว็บไซต์นำเสนอขอบเขตปริญญานิพนธ์แบบหน้าเดียว เรื่องระบบสารสนเทศเพื่อการตรวจสอบและติดตามการจัดทำโครงงานของนักศึกษาปริญญาตรี มีเมนูนำทาง โหมดนำเสนอเต็มจอ ไทม์ไลน์ 6 ขั้นตอน การประเมินความก้าวหน้า 25/50/75/100 พร้อมเครื่องคำนวณคะแนน แผนภาพฐานข้อมูล สถาปัตยกรรมระบบ ภาพหน้าจอจากเว็บไซต์ระบบจริง และตารางความครอบคลุมขอบเขต โทนสีกรมท่าและม่วง คล้ายสไลด์นำเสนอวิทยานิพนธ์แบบโต้ตอบ">
+<meta name="claude:search" content="เว็บไซต์นำเสนอขอบเขตปริญญานิพนธ์แบบหน้าเดียว เรื่องระบบสารสนเทศเพื่อติดตามโครงงานนักศึกษาปริญญาตรี เลื่อนดูทีละหัวข้อแบบสไลด์ มีไทม์ไลน์ 6 ขั้นตอน เครื่องคำนวณคะแนนประเมินความก้าวหน้า 25/50/75/100 แผนภาพฐานข้อมูล สถาปัตยกรรม ภาพหน้าจอระบบจริง และแถบสรุปความครอบคลุมขอบเขต ดีไซน์มินิมอลโทนกรมท่า ขาว และม่วง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,427 +13,289 @@
 </head>
 <body>
 
-<header class="top" id="top">
-  <div class="row">
-    <a class="brand" href="#overview">Thesis Scope <span>· ระบบติดตามโครงงาน</span></a>
-    <div class="tools">
-      <button class="btn" id="presBtn" type="button" aria-pressed="false" title="โหมดนำเสนอ (Presentation Mode)">▶ โหมดนำเสนอ</button>
-      <button class="btn hide-s" id="fsBtn" type="button" title="เต็มจอ (Full Screen)">⛶ เต็มจอ</button>
-      <button class="btn hide-s" id="printBtn" type="button" title="พิมพ์หรือบันทึกเป็น PDF">⎙ พิมพ์ / PDF</button>
-      <a class="btn pri" href="https://projectseminar-three.vercel.app" target="_blank" rel="noopener">เปิดระบบจริง ↗</a>
-    </div>
-  </div>
+<header class="top">
+  <a class="brand" href="#overview">Thesis Scope</a>
   <nav class="nav" id="nav" aria-label="สารบัญ">
     <a href="#overview">ภาพรวม</a>
-    <a href="#scope">วัตถุประสงค์และขอบเขต</a>
-    <a href="#workflow">กระบวนการ 6 ขั้น</a>
+    <a href="#scope">ขอบเขต</a>
+    <a href="#workflow">กระบวนการ</a>
     <a href="#progress">ประเมิน 25–100%</a>
-    <a href="#documents">เอกสารและการอนุมัติ</a>
-    <a href="#analytics">Learning Analytics</a>
+    <a href="#documents">เอกสาร</a>
+    <a href="#analytics">Analytics</a>
     <a href="#database">ฐานข้อมูล</a>
     <a href="#architecture">เทคโนโลยี</a>
-    <a href="#demo">สาธิตหน้าจอ</a>
+    <a href="#demo">สาธิต</a>
     <a href="#coverage">ความครอบคลุม</a>
   </nav>
+  <div class="tools">
+    <button class="ib" id="presBtn" type="button" aria-pressed="false" title="โหมดนำเสนอ">▶ นำเสนอ</button>
+    <button class="ib hide-s" id="fsBtn" type="button" title="เต็มจอ" aria-label="เต็มจอ">⛶</button>
+    <button class="ib hide-s" id="printBtn" type="button" title="พิมพ์ / PDF" aria-label="พิมพ์หรือบันทึก PDF">⎙</button>
+    <a class="ib pri" href="https://projectseminar-three.vercel.app" target="_blank" rel="noopener">ระบบจริง ↗</a>
+  </div>
   <div class="prog"><i id="progBar"></i></div>
 </header>
 
 <main>
-<!-- ============ 01 OVERVIEW ============ -->
-<section class="hero" id="overview" data-title="ภาพรวมปริญญานิพนธ์">
-  <div class="wrap">
-    <div>
-      <span class="org">ภาควิชาคอมพิวเตอร์ศึกษา · คณะครุศาสตร์อุตสาหกรรม</span>
-      <h1>การพัฒนาระบบสารสนเทศเพื่อการตรวจสอบและติดตามการจัดทำโครงงานของนักศึกษาระดับปริญญาตรี ภาควิชาคอมพิวเตอร์ศึกษา</h1>
-      <p class="en">Development of an Information System for Monitoring and Tracking Undergraduate Student Projects in the Department of Computer Education</p>
-      <div class="pills">
-        <span class="pill">Content Management System (CMS)</span>
-        <span class="pill">Learning Analytics (LA)</span>
-        <span class="pill">Centralized Database</span>
-        <span class="pill">Digital Workflow</span>
-        <span class="pill">Dashboard &amp; Data Visualization</span>
+
+<section class="hero" id="overview" data-title="ภาพรวม">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="org">ภาควิชาคอมพิวเตอร์ศึกษา · คณะครุศาสตร์อุตสาหกรรม · มจพ.</p>
+      <h1>ระบบสารสนเทศเพื่อตรวจสอบและติดตามโครงงานนักศึกษาปริญญาตรี</h1>
+      <p class="en">Information System for Monitoring and Tracking Undergraduate Student Projects</p>
+      <div class="kpis">
+        <div><b>6</b><span>ขั้นตอน<br>ในระบบเดียว</span></div>
+        <div><b>3</b><span>บทบาท<br>ผู้ใช้งาน</span></div>
+        <div><b>4×25</b><span>รอบประเมิน<br>ความก้าวหน้า</span></div>
+        <div><b>37</b><span>ตาราง<br>ฐานข้อมูล</span></div>
       </div>
-      <p class="meta">ผู้เสนอ: นางสาวณัฐวรา วิเศษทรัพย์ · นางสาวนพวรรณ กลิ่นนิรันดร์ — ระยะเวลาตามแผน ก.ค. 2569 – มี.ค. 2570 (SDLC)</p>
+      <p class="who-line">ณัฐวรา วิเศษทรัพย์ · นพวรรณ กลิ่นนิรันดร์ · ก.ค. 2569 – มี.ค. 2570</p>
     </div>
-    <aside class="rail" aria-label="ภาพรวมกระบวนการ">
-      <h4>ระบบเดียว ตั้งแต่ Seminar จนถึงอนุมัติเกรด</h4>
-      <div class="st"><b>1</b><div>Seminar และเสนอหัวข้อ<small>อาจารย์ผู้สอนกำหนดรอบ 4 หรือ 8 รอบ</small></div></div>
-      <div class="st"><b>2</b><div>แบบเสนอโครงงาน<small>อาจารย์ที่ปรึกษาอนุมัติหรือส่งกลับแก้ไข</small></div></div>
-      <div class="st key"><b>3</b><div>Special Project — ประเมินความก้าวหน้า<small>รอบละ 25 คะแนน รวม 100 คะแนน ตรวจแยก 2 ฝ่าย</small>
-        <div class="rings"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div></div>
-      <div class="st"><b>4</b><div>คำร้องและสอบป้องกัน<small>ที่ปรึกษาเลือกกรรมการ ผู้สอนกำหนดวันสอบ</small></div></div>
-      <div class="st"><b>5</b><div>ส่งเล่มปริญญานิพนธ์และผลงาน</div></div>
-      <div class="st"><b>6</b><div>อนุมัติเกรด<small>รวมกรณีอนุมัติก่อนเพื่อออกฝึกงาน พร้อมบันทึกงานค้าง</small></div></div>
-    </aside>
+    <ol class="track" aria-label="กระบวนการ 6 ขั้นตอน">
+      <li><b>Seminar</b><span>เสนอหัวข้อ ส่งงานรายรอบ</span></li>
+      <li><b>Project Proposal</b><span>ที่ปรึกษาอนุมัติแบบเสนอ</span></li>
+      <li class="key"><b>Special Project</b><span>ประเมิน 25 · 50 · 75 · 100%</span></li>
+      <li><b>Defense</b><span>คำร้อง กรรมการ ผลสอบ</span></li>
+      <li><b>Thesis Submission</b><span>ส่งเล่มและผลงาน</span></li>
+      <li><b>Grade Approval</b><span>อนุมัติเกรด</span></li>
+    </ol>
   </div>
 </section>
 
-<section class="band" id="overview-2" data-title="ที่มาและปัญหา">
+<section class="band" id="overview-2" data-title="ปัญหาและแนวทาง">
   <div class="wrap">
-    <h2>กระบวนการโครงงานยังพึ่งพากระดาษ ลายเซ็น และ Excel</h2>
-    <p class="lead">ทุกขั้นตอน ตั้งแต่เสนอหัวข้อ ติดตามความก้าวหน้า ส่งเอกสาร ประเมินผล จนถึงอนุมัติสำเร็จการศึกษา ยังใช้แบบฟอร์มกระดาษที่ต้องให้อาจารย์ลงนามทุกครั้ง ร่วมกับไฟล์ Microsoft Excel ทำให้ตรวจสอบสถานะ ค้นหาย้อนหลัง และสรุปผลได้ยาก เสี่ยงต่อข้อมูลคลาดเคลื่อนหรือสูญหาย</p>
-
-    <div class="legend" aria-label="สัญลักษณ์แหล่งข้อมูล">
-      <span class="tag t-doc">D1 แบบเสนอโครงร่าง</span>
-      <span class="tag t-doc">D2 การวิเคราะห์ความต้องการ</span>
-      <span class="tag t-doc">D3 การออกแบบฐานข้อมูล</span>
-      <span class="tag t-doc">D4 ปริญญานิพนธ์ บทที่ 1–2</span>
-      <span class="tag t-ui">W เว็บไซต์ระบบที่ deploy</span>
-      <span class="tag t-ui">P ซอร์สโค้ดใน GitHub</span>
-    </div>
-
-    <div class="grid g3" id="problems"></div>
-
-    <h3 style="margin-top:42px">เปรียบเทียบกระบวนการเดิมกับระบบสารสนเทศ</h3>
+    <h2>จากกระดาษ ลายเซ็น และ Excel สู่ระบบเดียว</h2>
     <div class="ba">
-      <div class="card before">
-        <h3>Before · Traditional Workflow</h3>
-        <div class="flowv">
-          <div><b>1</b> กรอกแบบฟอร์มกระดาษ แล้วติดต่ออาจารย์เพื่อขอลายมือชื่อทุกครั้ง</div>
-          <div><b>2</b> อาจารย์และผู้ประสานงานบันทึกสถานะลงไฟล์ Excel แยกกัน</div>
-          <div><b>3</b> ผลตรวจของอาจารย์ที่ปรึกษาและอาจารย์ผู้สอนแยกกัน ต้องรวบรวมและคำนวณคะแนนเอง</div>
-          <div><b>4</b> ไม่มีการแจ้งเตือนกำหนดส่ง นักศึกษาไม่ทราบชัดว่าต้องส่งอะไรเมื่อใด</div>
-          <div><b>5</b> เจ้าหน้าที่ทราบเพียงผลขั้นสุดท้าย ต้องสอบถามอาจารย์หรือนักศึกษาทีละราย</div>
-        </div>
+      <div class="col before">
+        <h3>กระบวนการเดิม</h3>
+        <ul>
+          <li>แบบฟอร์มกระดาษ ต้องตามขอลายเซ็นทุกขั้น</li>
+          <li>สถานะกระจายในไฟล์ Excel หลายไฟล์</li>
+          <li>ผลตรวจสองฝ่ายแยกกัน คำนวณคะแนนเอง</li>
+          <li>ไม่มีแจ้งเตือนกำหนดส่ง</li>
+          <li>ค้นย้อนหลังต้องถามทีละคน</li>
+        </ul>
       </div>
-      <div class="arrow" aria-hidden="true">➜</div>
-      <div class="card after">
-        <h3>After · Information System Workflow</h3>
-        <div class="flowv">
-          <div><b>1</b> ส่งงาน เอกสาร และคำร้องผ่านระบบ ระบบบันทึกวันเวลาส่งและเก็บทุกฉบับ</div>
-          <div><b>2</b> Digital Workflow ส่งเรื่องให้ผู้ตรวจหรือผู้อนุมัติลำดับถัดไป พร้อมสถานะที่ติดตามได้</div>
-          <div><b>3</b> อาจารย์บันทึกผลรายหัวข้อ ระบบคำนวณคะแนนรายรอบแยกตามผู้ตรวจให้อัตโนมัติ</div>
-          <div><b>4</b> แจ้งเตือนในระบบเมื่อมีรอบใหม่ ใกล้หรือเลยกำหนดส่ง หรือมีผลตรวจ</div>
-          <div><b>5</b> ฐานข้อมูลกลางและ Dashboard แสดงขั้นตอนปัจจุบันของทุกโครงงาน ค้นย้อนหลังตามปีการศึกษาได้</div>
-        </div>
-      </div>
-    </div>
-    <p class="src"><b>ที่มา:</b> D1 หลักการและเหตุผล · D2 ส่วน “ปัญหาปัจจุบัน” ของทั้ง 3 บทบาท · D4 หัวข้อ 1.1</p>
-
-    <h3 style="margin-top:42px">หลักการและเหตุผล: ทำไมต้อง CMS ร่วมกับ Learning Analytics</h3>
-    <div class="grid g2">
-      <div class="card">
-        <h4>CMS เหมาะกับงานที่เป็น “เนื้อหา” ซึ่งต้องผ่านการตรวจหลายขั้น</h4>
-        <p>ข้อมูลโครงงานส่วนใหญ่เป็นเนื้อหา ได้แก่ หัวข้อ แผนงาน เอกสาร และผลการประเมิน CMS มีความสามารถหลัก 4 ด้านที่ตรงกับงานนี้ คือ การกำหนดชนิดของเนื้อหา (Content Modeling) การควบคุมขั้นตอนการอนุมัติ (Workflow) การจัดเก็บประวัติการแก้ไข (Versioning) และการกำหนดสิทธิ์ตามบทบาท (Barker, 2016)</p>
-      </div>
-      <div class="card">
-        <h4>LA ปิดช่องว่างของระบบที่ “เก็บข้อมูลอย่างเดียว”</h4>
-        <p>CMS และ LMS ทั่วไปทำงานเชิงรับ (Passive) ขาดการวิเคราะห์แนวโน้มและความเสี่ยงระหว่างทาง ซึ่งเป็นช่องว่างของการพัฒนา (Research Gap) งานวิจัยชี้ว่าข้อมูลร่องรอยการใช้งานสร้างระบบเตือนภัยล่วงหน้าได้ (Macfadyen &amp; Dawson, 2010) และการแสดงความเสี่ยงพร้อมแจ้งให้ผู้สอนช่วยเหลือช่วยเพิ่มผลสัมฤทธิ์ (Arnold &amp; Pistilli, 2012)</p>
+      <div class="col after">
+        <h3>ระบบสารสนเทศ</h3>
+        <ul>
+          <li>ส่งงานและคำร้องออนไลน์ เก็บวันเวลาทุกครั้ง</li>
+          <li>ฐานข้อมูลกลาง เห็นขั้นตอนของทุกโครงงาน</li>
+          <li>บันทึกผลรายหัวข้อ ระบบคำนวณคะแนนให้</li>
+          <li>แจ้งเตือนรอบใหม่ ใกล้และเลยกำหนด</li>
+          <li>Dashboard และค้นตามปีการศึกษา</li>
+        </ul>
       </div>
     </div>
-    <p class="src"><b>ที่มา:</b> D1 หลักการและเหตุผล · D4 หัวข้อ 1.1, 2.3, 2.4</p>
-
-    <h3 style="margin-top:42px">ผู้ใช้งาน 3 บทบาท</h3>
-    <div class="grid g3">
-      <div class="card"><h4>นักศึกษา (Student)</h4><p>ดำเนินโครงงานเดี่ยวหรือคู่ ตั้งแต่ Seminar จนถึงอนุมัติเกรดผ่านระบบเดียว ต้องเห็นผลตรวจของแต่ละฝ่ายแยกกันอย่างชัดเจน</p></div>
-      <div class="card"><h4>อาจารย์ (Instructor)</h4><p>บัญชีเดียวทำได้หลายหน้าที่: <b>อาจารย์ผู้สอน</b> · <b>อาจารย์ที่ปรึกษา</b> · <b>กรรมการสอบ</b> · <b>หัวหน้าภาควิชา</b> เมนูและสิทธิ์ต่างกันตามหน้าที่ที่ได้รับในแต่ละรายวิชาและโครงงาน</p></div>
-      <div class="card"><h4>ผู้ดูแลระบบ (Administrator)</h4><p>จัดเตรียมข้อมูลพื้นฐานและบัญชี (D1, D4) และในฐานะเจ้าหน้าที่ภาควิชา ตรวจสอบและติดตามข้อมูลแบบอ่านอย่างเดียว (D2) ไม่มีสิทธิ์แก้ผลประเมิน ผลสอบ หรือเกรด</p></div>
+    <div class="concepts">
+      <div><b>CMS</b><span>Workflow อนุมัติ · เก็บประวัติ · สิทธิ์ตามบทบาท</span></div>
+      <div><b>Learning Analytics</b><span>เก็บข้อมูล → วิเคราะห์ → คาดการณ์ → ช่วยเหลือ</span></div>
+      <div><b>Centralized Database</b><span>ข้อมูลแหล่งเดียว มี projects เป็นแกน</span></div>
+      <div><b>Dashboard</b><span>แยกตามบทบาทและหน้าที่</span></div>
     </div>
-
-    <h3 style="margin-top:42px">แนวคิดและเทคโนโลยีหลักถูกใช้ตรงไหนในระบบ</h3>
-    <div class="grid g3" id="concepts"></div>
+    <details class="more"><summary>ที่มาและเหตุผลโดยละเอียด</summary>
+      <div class="grid g3" id="problems"></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h4>ทำไมต้อง CMS</h4><p>งานโครงงานคือ “เนื้อหา” ที่ต้องผ่านการตรวจหลายขั้น CMS มี Content Modeling, Workflow, Versioning และสิทธิ์ตามบทบาท (Barker, 2016)</p></div>
+        <div class="card"><h4>ทำไมต้อง Learning Analytics</h4><p>ระบบทั่วไปเก็บข้อมูลอย่างเดียว ขาดการเตือนความเสี่ยงระหว่างทาง ข้อมูลร่องรอยการใช้งานสร้างระบบเตือนล่วงหน้าได้ (Macfadyen &amp; Dawson, 2010; Arnold &amp; Pistilli, 2012)</p></div>
+      </div>
+      <div class="grid g3" id="concepts" style="margin-top:14px"></div>
+      <p class="src">ที่มา: D1 หลักการและเหตุผล · D2 ปัญหาปัจจุบัน · D4 1.1, 2.3–2.4</p>
+    </details>
   </div>
 </section>
 
-<!-- ============ 02 OBJECTIVES & SCOPE ============ -->
-<section class="band" id="scope" data-title="วัตถุประสงค์และขอบเขต">
+<section class="band dark" id="scope" data-title="วัตถุประสงค์และขอบเขต">
   <div class="wrap">
-    <h2>วัตถุประสงค์ 3 ข้อ และขอบเขตแยกตามบทบาท</h2>
-    <div class="grid" style="gap:14px;margin:22px 0 36px">
-      <div class="card obj"><div class="n">1</div><div><h4>พัฒนาระบบสารสนเทศ</h4><p>เพื่อพัฒนาระบบสารสนเทศเพื่อการตรวจสอบและติดตามการจัดทำโครงงานของนักศึกษาระดับปริญญาตรี ภาควิชาคอมพิวเตอร์ศึกษา</p></div></div>
-      <div class="card obj"><div class="n">2</div><div><h4>ประเมินประสิทธิภาพ</h4><p>เพื่อประเมินประสิทธิภาพของผู้ใช้งานระบบสารสนเทศที่มีต่อระบบการจัดการกระบวนการโครงงานนักศึกษาระดับปริญญาตรี</p></div></div>
-      <div class="card obj"><div class="n">3</div><div><h4>ศึกษาความพึงพอใจ</h4><p>เพื่อศึกษาความพึงพอใจของผู้ใช้งานระบบสารสนเทศที่มีต่อระบบการจัดการกระบวนการโครงงานนักศึกษาระดับปริญญาตรี</p></div></div>
-    </div>
-    <p class="src" style="margin-top:-24px"><b>ที่มา:</b> D1 ข้อ 4 · D4 หัวข้อ 1.2 — ข้อ 2 และ 3 ยังไม่พบหลักฐานการประเมินในเอกสารที่ได้รับ (บทที่ 3 ขึ้นไปยังไม่ได้แนบมา)</p>
-
-    <h3>ฟังก์ชันตามบทบาท (Role-based Scope)</h3>
-    <p>รายการด้านล่างคือฟังก์ชันที่กำหนดไว้ในเอกสาร แต่ละรายการมีป้ายบอกผลการตรวจในเว็บไซต์ระบบจริง (เข้าด้วยโหมดสาธิต วันที่ 17 ธ.ค. 2569) เพื่อแยก “สิ่งที่ระบุในขอบเขต” ออกจาก “สิ่งที่พบในระบบ”</p>
-    <div class="legend">
-      <span class="tag t-ok">ทดสอบแล้ว</span><span class="tag t-ui">พบว่าพัฒนาแล้ว</span><span class="tag t-q">พบบางส่วน / ต่างจากเอกสาร</span><span class="tag t-no">ไม่พบในระบบ</span>
+    <h2>3 วัตถุประสงค์ 3 บทบาท 45 ฟังก์ชัน</h2>
+    <div class="objs">
+      <div><i>1</i><b>พัฒนาระบบ</b><span>ระบบตรวจสอบและติดตามโครงงาน</span></div>
+      <div><i>2</i><b>ประเมินประสิทธิภาพ</b><span>ยังไม่พบผลการประเมิน</span></div>
+      <div><i>3</i><b>ศึกษาความพึงพอใจ</b><span>ยังไม่พบผลการประเมิน</span></div>
     </div>
     <div class="roles" id="roles"></div>
-    <p class="src"><b>ที่มา:</b> D4 หัวข้อ 1.3.1–1.3.3 · D2 ตาราง 1–3 · ผลตรวจจาก P (ดูรายละเอียดหัวข้อ “ความครอบคลุม”)</p>
-
-    <h3 style="margin-top:40px">ความแตกต่างของสิทธิ์แต่ละบทบาท</h3>
-    <div class="scroll"><table class="perm" id="perm"></table></div>
-    <p class="src"><b>ที่มา:</b> D2 ส่วนสิทธิ์ผู้ใช้งาน · D4 1.3.2, 1.3.3.7 · D3 ข้อ 9.4 — ✓ = มีสิทธิ์, ◐ = ตามหน้าที่ที่ได้รับ, ดู = อ่านอย่างเดียว</p>
+    <div class="legend"><span class="tag t-ui">พัฒนาแล้ว</span><span class="tag t-q">บางส่วน</span><span class="tag t-no">ไม่พบ</span><span class="hint">ผลตรวจจากเว็บไซต์ระบบจริง (โหมดสาธิต) 17 ธ.ค. 2569</span></div>
+    <details class="more"><summary>สิทธิ์ของแต่ละบทบาท</summary>
+      <div class="scroll"><table class="perm" id="perm"></table></div>
+      <p class="src">✓ มีสิทธิ์ · ◐ ตามหน้าที่ที่ได้รับ · ดู = อ่านอย่างเดียว — ที่มา: D2 · D4 1.3.2, 1.3.3.7 · D3 9.4</p>
+    </details>
   </div>
 </section>
 
-<!-- ============ 03 WORKFLOW ============ -->
-<section class="band" id="workflow" data-title="กระบวนการดำเนินงาน 6 ขั้นตอน">
+<section class="band" id="workflow" data-title="กระบวนการ 6 ขั้นตอน">
   <div class="wrap">
-    <h2>กระบวนการ 6 ขั้นตอน ตั้งแต่ Seminar จนถึงอนุมัติเกรด</h2>
-    <p class="lead">ทุกขั้นตอนผูกกับโครงงาน (<code>projects</code>) เป็นแกนกลาง เมื่อเปลี่ยนขั้นตอน ระบบอัปเดต <code>projects.current_stage</code> และเพิ่มแถวใน <code>project_stage_histories</code> ใน transaction เดียวกัน พร้อมสร้างการแจ้งเตือนให้ผู้เกี่ยวข้องลำดับถัดไป</p>
-
-    <div class="scroll"><svg class="er" id="flowSvg" viewBox="0 0 1240 300" role="img" aria-label="Flowchart กระบวนการ 6 ขั้นตอน"></svg></div>
-
+    <h2>กระบวนการ 6 ขั้น คลิกดูว่าใครทำอะไร</h2>
     <div class="tl" role="tablist" id="wfTabs" aria-label="เลือกขั้นตอน"></div>
     <div id="wfPanel" class="panel"></div>
-
-    <h3 style="margin-top:40px">ใครทำอะไรในแต่ละขั้นตอน (Swimlane)</h3>
-    <div class="scroll"><table class="lane" id="lane"></table></div>
-    <p class="src"><b>ที่มา:</b> D2 กิจกรรมหลักของ 3 บทบาท และ Sequence Diagram ภาพที่ 5–11 · D3 ข้อ 7.1 · D4 หัวข้อ 2.1.2</p>
+    <details class="more"><summary>Flowchart และ Swimlane ทั้งกระบวนการ</summary>
+      <div class="scroll"><svg class="er" id="flowSvg" viewBox="0 0 1240 300" role="img" aria-label="Flowchart กระบวนการ 6 ขั้นตอน"></svg></div>
+      <div class="scroll" style="margin-top:14px"><table class="lane" id="lane"></table></div>
+      <p class="src">ที่มา: D2 กิจกรรมหลักและ Sequence Diagram · D3 7.1 · D4 2.1.2</p>
+    </details>
   </div>
 </section>
 
-<!-- ============ 04 PROGRESS ============ -->
-<section class="band" id="progress" data-title="Special Project – Progress Evaluation">
+<section class="band accent" id="progress" data-title="ประเมินความก้าวหน้า 25–100%">
   <div class="wrap">
-    <h2>Special Project: ประเมินความก้าวหน้า 4 รอบ รอบละ 25 คะแนน</h2>
-    <p class="lead">หัวใจของระบบคือการเปลี่ยนการประเมินความก้าวหน้าที่เดิมต้องรวบรวมผลจากอาจารย์สองฝ่ายและคำนวณเองจากจำนวนหัวข้อที่ไม่เท่ากัน ให้เป็นการบันทึกผลรายหัวข้อที่ระบบคำนวณคะแนนให้ แยกตามผู้ตรวจ และเก็บประวัติทุกครั้งที่แก้ผล</p>
-
-    <div class="principles" id="principles"></div>
-
-    <div class="note bad">
-      <h4>ข้อกำหนดเรื่องรายการส่งงานของแต่ละรอบ</h4>
-      <p>เอกสารไม่ได้กำหนดรายการส่งงานตายตัวของรอบ 25%, 50%, 75% และ 100% รายการส่งงานและหลักฐานของแต่ละรอบ <b>อาจารย์ผู้สอนเป็นผู้กำหนด</b> (ตาราง <code>round_requirements</code>) และ <b>ปรับให้แตกต่างกันตามกลุ่มได้</b> (ตาราง <code>project_round_overrides</code>) หน้านี้จึงไม่ระบุรายการอย่าง “บทที่ 1” หรือ “Prototype” เป็นข้อบังคับกลาง</p>
-    </div>
-
-    <h3 style="margin-top:34px">เลือกดูรายละเอียดแต่ละรอบ</h3>
+    <h2>คะแนนรอบ = หัวข้อที่ผ่าน ÷ หัวข้อทั้งหมด × 25</h2>
     <div class="rounds" role="tablist" id="rdTabs" aria-label="รอบการประเมิน"></div>
-    <div id="rdPanel" class="panel"></div>
-
-    <h3 style="margin-top:44px">สูตรการคำนวณคะแนน</h3>
-    <div class="formula">
-      <div class="f">คะแนนของรอบ = ( <em>จำนวนหัวข้อที่ผ่าน</em> ÷ <em>จำนวนหัวข้อทั้งหมด</em> ) × 25</div>
-      <p>“ปรับปรุงแก้ไข” นับเป็นหัวข้อที่ยังไม่ผ่าน · คำนวณแยกตามผู้ตรวจ ไม่รวมคะแนนสองฝ่ายเป็นคะแนนเดียว · คะแนนไม่ถูกเก็บในตาราง แต่คำนวณสดจากผลรายหัวข้อ</p>
+    <div class="rules">
+      <span>ตรวจแยก <b>ที่ปรึกษา</b> และ <b>ผู้สอน</b> ไม่รวมกัน</span>
+      <span><b>ปรับปรุงแก้ไข</b> นับว่ายังไม่ผ่าน</span>
+      <span>หัวข้อ <b>กลุ่มกำหนดเอง</b> จำนวนไม่เท่ากันได้</span>
+      <span>รายการส่งงาน <b>ผู้สอนกำหนด</b> ต่างกันได้ตามกลุ่ม</span>
     </div>
-    <div class="ex">
-      <div class="card"><h4>กลุ่ม A · 7 หัวข้อ</h4><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="r"></i></div><p>ผ่าน 5 · ไม่ผ่านหรือปรับปรุงแก้ไข 2</p><div class="big">17.86</div><p class="small">(5 ÷ 7) × 25 = 17.857 → 17.86 คะแนน (ตัวอย่างใน D2)</p></div>
-      <div class="card"><h4>กลุ่ม A หลังแก้ไข · 7 หัวข้อ</h4><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i></div><p>อาจารย์แก้ผลหัวข้อที่ “ปรับปรุงแก้ไข” เป็น “ผ่าน”</p><div class="big">21.43</div><p class="small">(6 ÷ 7) × 25 = 21.43 คะแนน พร้อมแถวประวัติใน <code>evaluation_item_histories</code> (ผลทดสอบใน D3 ข้อ 8)</p></div>
-      <div class="card"><h4>กลุ่ม B · 12 หัวข้อ</h4><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i class="f"></i></div><p>ผ่าน 9 · ปรับปรุงแก้ไข 2 · ไม่ผ่าน 1</p><div class="big">18.75</div><p class="small">(9 ÷ 12) × 25 = 18.75 คะแนน — ตัวอย่างประกอบ แสดงว่าสูตรรองรับจำนวนหัวข้อที่ต่างกัน</p></div>
-    </div>
-
-    <h3 style="margin-top:44px">ตรวจแยกตามผู้ตรวจ: ลองเปลี่ยนผลเพื่อดูการคำนวณ</h3>
-    <p>ตารางเริ่มต้นใช้ตัวอย่างจากโจทย์ 3 หัวข้อ ปรับจำนวนหัวข้อและผลของแต่ละฝ่ายได้ ระบบออกแบบให้มีผลตรวจได้ 1 ชุดต่อผู้ตรวจ 1 ฝ่ายต่อรอบ (unique <code>project_id, round_id, evaluator_role</code>) จึงไม่ปนกัน</p>
     <div class="calc">
       <div class="card">
         <div class="ctrl">
-          <label for="nTopics">จำนวนหัวข้อของกลุ่ม</label>
+          <label for="nTopics">จำนวนหัวข้อ</label>
           <input type="number" id="nTopics" min="1" max="20" value="3">
-          <button type="button" id="presetA">ตัวอย่าง 7 หัวข้อ</button>
-          <button type="button" id="presetB">ตัวอย่าง 12 หัวข้อ</button>
-          <button type="button" id="presetR">ตัวอย่างเริ่มต้น</button>
+          <button type="button" id="presetR">3 หัวข้อ</button>
+          <button type="button" id="presetA">7 หัวข้อ</button>
+          <button type="button" id="presetB">12 หัวข้อ</button>
         </div>
         <div class="scroll"><table class="ttab" id="calcTable"></table></div>
       </div>
       <div class="res" aria-live="polite">
-        <div class="card adv"><h4>อาจารย์ที่ปรึกษา (ADVISOR)</h4><div class="score" id="sA">—</div><div class="meter"><i id="mA"></i></div><div id="dA" class="small"></div></div>
-        <div class="card ins"><h4>อาจารย์ผู้สอน (COURSE_INSTRUCTOR)</h4><div class="score" id="sI">—</div><div class="meter"><i id="mI"></i></div><div id="dI" class="small"></div></div>
-        <p class="small">เครื่องคำนวณนี้สาธิตสูตรจากเอกสาร (D2, D3) ไม่ได้ดึงข้อมูลจากระบบจริง</p>
+        <div class="card adv"><h4>อาจารย์ที่ปรึกษา</h4><div class="score" id="sA">—</div><div class="meter"><i id="mA"></i></div><div id="dA" class="small"></div></div>
+        <div class="card ins"><h4>อาจารย์ผู้สอน</h4><div class="score" id="sI">—</div><div class="meter"><i id="mI"></i></div><div id="dI" class="small"></div></div>
+        <p class="small">ลองเปลี่ยนผลแต่ละหัวข้อ · ระบบจริงคำนวณแบบเดียวกัน (ทดสอบ 2/3 = 16.67)</p>
       </div>
     </div>
-
-    <h3 style="margin-top:44px">คะแนนสะสม 4 รอบ แยกตามผู้ตรวจ</h3>
-    <p>ตัวอย่างสมมติของกลุ่มที่มี 7 หัวข้อ เพื่อแสดงว่าคะแนนสะสมเต็ม 100 ของแต่ละฝ่ายคำนวณแยกกัน ตัวเลขไม่ได้มาจากระบบจริง</p>
-    <div class="scroll"><table class="cum" id="cum"></table></div>
-
-    <h3 style="margin-top:44px">วงจรส่งงานและแก้ไข: ฉบับใหม่ไม่เขียนทับฉบับเดิม</h3>
-    <div class="flow" aria-label="วงจรการส่งงาน">
-      <span>นักศึกษาส่งงาน</span><i>→</i><span>อาจารย์ตรวจรายหัวข้อ</span><i>→</i><span class="hl">ผ่าน / ไม่ผ่าน / ปรับปรุงแก้ไข</span><i>→</i><span>นักศึกษาแก้ไข</span><i>→</i><span>ส่งฉบับใหม่ในรายการเดิม</span><i>→</i><span>ตรวจอีกครั้ง</span><i>↺</i>
-    </div>
-    <div class="grid g2" style="margin-top:14px">
-      <div class="ver">
-        <div class="v old"><b>v1</b><div><code>submissions</code> แถวเดิม · ส่ง 10:05 น. · <code>is_late=false</code> · สถานะ <code>REVISION_REQUIRED</code></div></div>
-        <div class="v"><b>v2</b><div>แถวใหม่ <code>version_no = 2</code> ในรอบและโครงงานเดียวกัน · สถานะ <code>SUBMITTED</code> → <code>UNDER_REVIEW</code></div></div>
-        <div class="v"><b>แก้ผล</b><div>แก้ที่ <code>progress_evaluation_items</code> แล้วบันทึกค่าเดิม/ค่าใหม่และความคิดเห็นเดิมใน <code>evaluation_item_histories</code></div></div>
-        <p class="small">ภาพประกอบแนวคิดจาก D3 ข้อ 7.2 (เวลาเป็นตัวอย่าง)</p>
-      </div>
-      <div class="card">
-        <h4>เหตุผลของการออกแบบ</h4>
-        <ul class="tick">
-          <li>ส่งซ้ำในรอบเดิมสร้างแถวใหม่ (unique <code>round, project, version</code>) จึงย้อนดูได้ทุกฉบับ</li>
-          <li><code>due_at_snapshot</code> และ <code>is_late</code> บันทึกครั้งเดียวตอนส่ง แม้แก้กำหนดส่งภายหลัง ข้อเท็จจริงเดิมยังคงอยู่ให้ Learning Analytics</li>
-          <li>การลบโครงงานที่มีงานส่งหรือผลตรวจถูก RESTRICT ประวัติจึงไม่หาย</li>
-          <li>นักศึกษาเห็น “ผลล่าสุด” เมื่ออาจารย์แก้ผลการตรวจ และได้รับแจ้งเตือน <code>REVIEW_UPDATED</code></li>
-        </ul>
-      </div>
-    </div>
-    <p class="src"><b>ที่มา:</b> D2 ตาราง 1–2 · D3 ข้อ 1.1, 5.19–5.26, 7.2, 8, 9.2–9.3 · D4 1.3.1.4–1.3.1.5, 1.3.2.5</p>
-  </div>
-</section>
-
-<!-- ============ 05 DOCUMENTS ============ -->
-<section class="band" id="documents" data-title="การจัดการเอกสารและการอนุมัติ">
-  <div class="wrap">
-    <h2>เอกสารทุกชนิดมีเจ้าของ ผู้ตรวจ สถานะ และประวัติ</h2>
-    <p class="lead">ตาราง <code>documents</code> เก็บเฉพาะข้อมูลอธิบายไฟล์ (Metadata) และตำแหน่งไฟล์ใน File Storage ส่วนตารางของแต่ละขั้นตอนอ้างอิงไฟล์ผ่าน Foreign Key ทำให้ควบคุมสิทธิ์เปิดไฟล์ผ่าน API ได้ ไม่เปิด path ไฟล์ตรง</p>
-    <div class="scroll"><table class="cov stack" id="docTable"></table></div>
-    <p class="src"><b>ที่มา:</b> D2 ข้อมูลนำเข้าของนักศึกษา · D3 ข้อ 2, 5.15–5.34, 7.2 · D4 1.3.1.6, 2.3.3</p>
-
-    <h3 style="margin-top:40px">สถานะที่ระบบรองรับ (ตามชื่อจริงในแบบฐานข้อมูล)</h3>
-    <div class="note info"><p>โจทย์ตัวอย่างใช้ชื่อสถานะ Draft · Submitted · Pending Review · Approved · Revision Required · Resubmitted · Completed แต่แบบฐานข้อมูล (Prisma enum) ใช้ชื่อต่างกันตามชนิดเอกสาร และ <b>ไม่มีสถานะ Draft</b> ส่วน “Resubmitted” ไม่ใช่สถานะ แต่คือแถวใหม่ที่ <code>version_no + 1</code> หน้านี้จึงใช้ชื่อจริงด้านล่าง</p></div>
-    <div class="grid g2" id="states"></div>
-
-    <h3 style="margin-top:40px">3 แนวคิดที่ทำให้ตรวจสอบย้อนหลังได้</h3>
-    <div class="grid g3">
-      <div class="card"><h4>Version History</h4><p>งานที่ส่ง แบบเสนอโครงงาน และเล่ม เก็บทุกฉบับด้วยหมายเลขฉบับ (<code>submissions.version_no</code>, unique <code>project, version</code> ของแบบเสนอและเล่ม) ไม่เขียนทับฉบับเดิม</p></div>
-      <div class="card"><h4>Approval Workflow</h4><p>แต่ละชนิดเอกสารมีผู้อนุมัติชัดเจน เช่น แบบเสนอ → ที่ปรึกษา, คำร้องสอบ → ที่ปรึกษา, เปลี่ยนหัวข้อ/อาจารย์ → ผู้สอน เมื่ออนุมัติ ระบบเลื่อน <code>current_stage</code> และแจ้งเตือนลำดับถัดไป</p></div>
-      <div class="card"><h4>Audit Trail</h4><p>FK บันทึกผู้กระทำ (<code>*_by_id</code>) 19 เส้น · <code>project_stage_histories</code> บันทึกการเปลี่ยนขั้นตอน · <code>evaluation_item_histories</code> บันทึกการแก้ผลตรวจ · <code>change_requests</code> คัดลอกค่าเดิมตอนสร้างคำขอ</p></div>
-    </div>
-    <p class="src"><b>ที่มา:</b> D3 ข้อ 3, 6 (enum), 7.2, 9.2 · D4 2.3.4–2.3.6</p>
-  </div>
-</section>
-
-<!-- ============ 06 LEARNING ANALYTICS ============ -->
-<section class="band" id="analytics" data-title="Learning Analytics">
-  <div class="wrap">
-    <h2>Learning Analytics: จากข้อมูลการส่งงาน สู่การช่วยเหลือที่ทันเวลา</h2>
-    <p class="lead">LA ในระบบนี้ใช้เฉพาะข้อมูลที่เกิดขึ้นในระบบ (ไม่ใช้ข้อมูลภายนอก) ตาม 4 กระบวนการใน D1 ข้อ 5.5.2 และ D4 ข้อ 1.3.5.2</p>
-    <div class="la" id="laSteps"></div>
-
-    <div class="note">
-      <h4>เกณฑ์ระดับความเสี่ยงยังไม่ได้กำหนดในเอกสาร</h4>
-      <p>D1 ข้อ 5.2.5 ระบุให้จำแนก “กลุ่มผลงานดี” และ “กลุ่มเสี่ยง” แต่ไม่ระบุเกณฑ์หรือจำนวนระดับ แบบฐานข้อมูลจึงใช้ enum <code>GOOD / NORMAL / AT_RISK</code> ชั่วคราว และไม่ฝังสูตรไว้ในโครงสร้าง (D3 ข้อ 7.3, 10.1 ข้อ 7; D4 2.4.4) <b>เกณฑ์ต้องยืนยันกับอาจารย์ที่ปรึกษาและภาควิชาก่อนพัฒนาส่วน Prediction</b> หน้านี้จึงไม่แสดงเกณฑ์ Low / Medium / High เป็นข้อสรุปของปริญญานิพนธ์</p>
-    </div>
-
-    <h3 style="margin-top:36px">ตัวชี้วัดบน Dashboard: แหล่งข้อมูลและสิ่งที่พบในระบบจริง</h3>
-    <div class="scroll"><table class="cov stack" id="dashTable"></table></div>
-
-    <h3 style="margin-top:36px">ภาพหน้าจอ Dashboard จากเว็บไซต์ระบบจริง (โหมดสาธิต)</h3>
-    <div class="grid g3">
-      <figure class="shot"><img src="assets/screens/student.jpg" alt="Dashboard ของนักศึกษา" loading="lazy"><figcaption>ภาพรวมของนักศึกษา — ขั้นตอน 12 ขั้น การส่งงาน คะแนนแยกผู้ตรวจ</figcaption></figure>
-      <figure class="shot"><img src="assets/screens/instructor.jpg" alt="Dashboard ของอาจารย์" loading="lazy"><figcaption>Dashboard อาจารย์ — ยังใช้ข้อมูลจำลองชุดเดิม 32 คน</figcaption></figure>
-      <figure class="shot"><img src="assets/screens/instructor-analytics.jpg" alt="หน้า Learning Analytics ของอาจารย์" loading="lazy"><figcaption>Learning Analytics (อาจารย์) — ข้อมูลจำลองชุดเดิม</figcaption></figure>
-    </div>
-    <div class="note bad">
-      <h4>ข้อสังเกต: เกณฑ์ความเสี่ยงในระบบไม่มีที่มาจากเอกสาร</h4>
-      <p>เว็บไซต์ระบบจริงและซอร์สโค้ด (<code>src/utils/calculations.ts</code>) คำนวณ Risk Score จากน้ำหนัก ความก้าวหน้ารายสัปดาห์ 40% · การนำเสนอ 30% · การส่งงานตรงเวลา 15% · คุณภาพเนื้อหา 10% · การสื่อสาร 5% และตัดระดับ Low ≥ 80, Medium ≥ 60, High &lt; 60 พร้อมกฎเพิ่มระดับ 4 ข้อ ค่าทั้งหมดนี้ <b>ไม่ปรากฏใน D1–D4</b> และใช้คะแนนรายสัปดาห์เต็ม 30 ซึ่งต่างจากสูตร 25/50/75/100 ในเอกสาร ควรนำเสนอเป็น “ต้นแบบเพื่อหารือ” และยืนยันเกณฑ์ก่อนพัฒนาต่อ ในเว็บไซต์จริง หน้า Dashboard และ Learning Analytics ของอาจารย์ยังคำนวณจากข้อมูลจำลองชุดเดิม (นักศึกษา 32 คน) ไม่ได้ใช้ข้อมูลจากขั้นตอน 12 ขั้นที่พัฒนาใหม่</p>
-    </div>
-    <p class="src"><b>ที่มา:</b> D2 ส่วน Learning Analytics ของนักศึกษาและอาจารย์ · D3 ข้อ 5.36–5.37, 7.3 · D4 2.4.3–2.4.6 · W หน้า /instructor และ /instructor/analytics · P <code>calculations.ts</code></p>
-  </div>
-</section>
-
-<!-- ============ 07 DATABASE ============ -->
-<section class="band" id="database" data-title="การออกแบบฐานข้อมูล">
-  <div class="wrap">
-    <h2>ฐานข้อมูลเชิงสัมพันธ์ 37 ตาราง มี projects เป็นแกนกลาง</h2>
-    <p class="lead">ออกแบบด้วย Prisma ORM บน MySQL ชื่อตารางและคอลัมน์เป็น snake_case ใช้ charset utf8mb4 รองรับภาษาไทย ปรับปรุงจากฉบับก่อน 46 ตาราง เหลือ 37 ตาราง โดยตัดหรือรวมตารางที่เอกสารไม่ได้กำหนด</p>
-    <div class="kpi">
-      <div><b>37</b><span>ตาราง (Model)</span></div>
-      <div><b>83</b><span>Foreign Key ทั้งหมด</span></div>
-      <div><b>64</b><span>ความสัมพันธ์ทางธุรกิจ</span></div>
-      <div><b>19</b><span>FK บันทึกผู้กระทำ (*_by_id)</span></div>
-      <div><b>25</b><span>Enum</span></div>
-      <div><b>3NF</b><span>ผ่านทุกตารางหลัก</span></div>
-    </div>
-
-    <h3>กลุ่มตารางตามหน้าที่ — คลิกเพื่อเน้นในรายการและแผนภาพ</h3>
-    <div class="dbg" id="dbChips"></div>
-    <div class="tbls" id="dbTables"></div>
-    <div class="note info"><p>โจทย์ตัวอย่างกล่าวถึงกลุ่ม “Approval Management” และ “Examination Management” ในแบบฐานข้อมูลจริง การสอบป้องกันอยู่ในกลุ่ม <b>Approval</b> (<code>defense_requests</code> ซึ่งรวมคำร้อง กำหนดการ และผลสอบ) และกลุ่ม <b>Evaluation</b> (<code>defense_committees</code>, <code>criteria</code>, <code>criterion_scores</code>) หน้านี้ใช้ชื่อกลุ่มตาม D3</p></div>
-
-    <h3 style="margin-top:36px">ER Diagram (ความสัมพันธ์หลัก)</h3>
-    <p class="small">เส้นลากจากตารางแม่ (PK) ไปยังตารางลูก (FK) · ปลายตีนกา = “หลาย” · ปลายขีดคู่ = “หนึ่ง” · ชี้หรือแตะที่ตารางเพื่อดูเฉพาะเส้นของตารางนั้น · แผนภาพนี้คัดเฉพาะ 25 ตารางที่ใช้ไล่เส้นทางข้อมูลของโครงงาน</p>
-    <div class="scroll card" style="padding:8px"><svg class="er" id="er" role="img" aria-label="ER Diagram ความสัมพันธ์หลักของฐานข้อมูล"></svg></div>
-
-    <div class="grid g3" style="margin-top:22px">
-      <div class="card"><h4>Primary Key / Foreign Key</h4><p>35 ตารางใช้ <code>id</code> AUTO_INCREMENT (Surrogate key) และ 2 Junction ใช้ Composite PK (<code>course_instructors</code>, <code>project_enrollments</code>) ทุก FK ใช้ ON UPDATE CASCADE ส่วน ON DELETE เลือกตามชนิดข้อมูล: CASCADE กับข้อมูลที่เป็นส่วนประกอบ, RESTRICT กับประวัติหรือหลักฐาน, SET NULL กับการอ้างอิงที่ไม่บังคับ</p></div>
-      <div class="card"><h4>One-to-One · One-to-Many</h4><p><b>1:1</b> <code>users</code> → <code>students</code> / <code>instructors</code> (แยกโปรไฟล์ตามบทบาท) และ <code>project_members</code> → <code>grade_approvals</code> (เกรดรายบุคคล)<br><b>1:N</b> เช่น <code>projects</code> → <code>submissions</code>, <code>submission_rounds</code> → <code>round_requirements</code>, <code>progress_evaluations</code> → <code>progress_evaluation_items</code></p></div>
-      <div class="card"><h4>Many-to-Many ผ่าน Junction Table</h4><p><code>students ↔ projects</code> ผ่าน <code>project_members</code> (โครงงานเดี่ยว/คู่) · <code>instructors ↔ projects</code> ผ่าน <code>project_advisors</code> · <code>instructors ↔ course_offerings</code> ผ่าน <code>course_instructors</code> · <code>instructors ↔ defense_requests</code> ผ่าน <code>defense_committees</code> · <code>progress_evaluations ↔ evaluation_topics</code> ผ่าน <code>progress_evaluation_items</code></p></div>
-    </div>
-    <div class="grid g2" style="margin-top:18px">
-      <div class="card"><h4>การจัดเก็บประวัติ</h4>
-        <ul class="tick">
-          <li><b>ประวัติการส่งงาน</b> — <code>submissions</code> เก็บทุกฉบับด้วย <code>version_no</code> พร้อม <code>submitted_at</code>, <code>due_at_snapshot</code>, <code>is_late</code></li>
-          <li><b>ประวัติการตรวจ</b> — <code>progress_evaluations</code> 1 ชุดต่อผู้ตรวจต่อรอบ และ <code>evaluation_item_histories</code> เก็บค่าเดิม/ค่าใหม่ทุกครั้งที่แก้ผล</li>
-          <li><b>ประวัติการเปลี่ยนสถานะ</b> — <code>project_stage_histories</code> (from_stage → to_stage, ผู้เปลี่ยน, เวลา) และ <code>project_advisors</code> เก็บประวัติเมื่อเปลี่ยนที่ปรึกษา</li>
-          <li><b>กรณีพิเศษ</b> — <code>APPROVED_INCOMPLETE</code> ของคำร้องสอบ และ <code>EARLY_FOR_INTERNSHIP</code> ของการอนุมัติเกรด คู่กับ <code>outstanding_items</code></li>
-        </ul>
-      </div>
-      <div class="card"><h4>การนำข้อมูลไปใช้ใน Learning Analytics</h4>
-        <ul class="tick">
-          <li><b>Data Collection</b> — <code>submissions</code>, <code>progress_evaluation_items</code>, <code>submission_reviews</code>, <code>project_proposals</code>, <code>defense_requests</code>, <code>grade_approvals</code></li>
-          <li><b>Diagnosis</b> — คำนวณสดจากตารางต้นทาง ไม่มีตารางตัวชี้วัดแยก</li>
-          <li><b>Prediction</b> — <code>risk_assessments</code> (ระดับ + <code>indicators</code> JSON + เหตุผล) ย้อนดูได้ว่าผลมาจากค่าใด</li>
-          <li><b>Intervention</b> — <code>interventions</code> สถานะ OPEN / FOLLOWING_UP / CLOSED และผลการติดตาม</li>
-        </ul>
-      </div>
-    </div>
-    <details class="more"><summary>กฎที่ Schema บังคับเองไม่ได้ ต้องตรวจใน Backend (D3 ข้อ 9.4)</summary>
-      <ul class="tick">
-        <li>สมาชิกโครงงานสูงสุด 2 คน และ 1 คนอยู่ได้ 1 โครงงานที่ ACTIVE</li>
-        <li>กรรมการสอบต้องเป็นอาจารย์ที่ <code>is_exam_committee = true</code></li>
-        <li>ผู้ตรวจใน <code>progress_evaluations</code> ต้องเป็นที่ปรึกษาของโครงงานหรือผู้สอนของรายวิชา ตาม <code>evaluator_role</code></li>
-        <li><code>progress_percent</code> ต้องเป็น 25/50/75/100</li>
-        <li>เจ้าหน้าที่แก้ผลประเมิน ผลสอบ เกรด หรือผลอนุมัติไม่ได้ (ควบคุมที่ API middleware)</li>
-      </ul>
+    <details class="more"><summary>รายละเอียดรอบ คะแนนสะสม และวงจรส่ง–แก้ไข</summary>
+      <div id="rdPanel" class="panel"></div>
+      <div class="principles" id="principles"></div>
+      <h4 style="margin-top:20px">คะแนนสะสม 4 รอบ (ตัวอย่างสมมติ 7 หัวข้อ)</h4>
+      <div class="scroll"><table class="cum" id="cum"></table></div>
+      <div class="flow" aria-label="วงจรการส่งงาน"><span>ส่งงาน</span><i>→</i><span>ตรวจรายหัวข้อ</span><i>→</i><span class="hl">ผ่าน / ไม่ผ่าน / ปรับปรุงแก้ไข</span><i>→</i><span>แก้ไข</span><i>→</i><span>ส่งฉบับใหม่</span><i>↺</i></div>
+      <p class="small">ตัวอย่างจากเอกสาร: 7 หัวข้อ ผ่าน 5 = 17.86 · แก้ผลเป็นผ่าน 6 = 21.43 (D2, D3 ข้อ 8) · ฉบับใหม่ไม่ทับฉบับเดิม (version_no + 1) · การแก้ผลเก็บใน evaluation_item_histories</p>
+      <p class="src">ที่มา: D2 ตาราง 1–2 · D3 5.19–5.26, 7.2, 8 · D4 1.3.1.4–1.3.2.5</p>
     </details>
-    <p class="src"><b>ที่มา:</b> D3 ข้อ 1–3, 5, 7, 9 · D4 1.3.4.3, 2.5</p>
   </div>
 </section>
 
-<!-- ============ 08 ARCHITECTURE ============ -->
-<section class="band" id="architecture" data-title="เทคโนโลยีและสถาปัตยกรรม">
+<section class="band" id="documents" data-title="เอกสารและการอนุมัติ">
   <div class="wrap">
-    <h2>สถาปัตยกรรมตามเอกสาร เทียบกับระบบที่ deploy จริง</h2>
-    <p class="lead">เว็บแอปพลิเคชันที่เข้าใช้ผ่านเบราว์เซอร์โดยไม่ต้องติดตั้งโปรแกรม แบ่ง 3 บทบาท แต่ละบทบาทมีเมนูและสิทธิ์ต่างกัน ด้านบนของแผนภาพคือสถาปัตยกรรมเป้าหมายตามเอกสาร ด้านล่างคือสิ่งที่พบในไฟล์ JavaScript ที่เว็บไซต์ระบบจริงส่งมาให้เบราว์เซอร์ (ตรวจ 17 ธ.ค. 2569)</p>
-    <div class="scroll card" style="padding:8px"><svg class="arch" id="arch" viewBox="0 0 1200 492" role="img" aria-label="System Architecture Diagram"></svg></div>
-    <div class="legend" style="margin-top:12px">
-      <span class="tag t-ok">ยืนยันจากเว็บไซต์ที่ deploy</span><span class="tag t-doc">ระบุในเอกสาร ไม่พบในระบบที่ deploy</span><span class="tag t-q">ยังต้องตรวจสอบ</span>
+    <h2>ทุกเอกสารมีผู้ตรวจ สถานะ และประวัติ</h2>
+    <div class="trio">
+      <div><b>Version History</b><span>ส่งใหม่เป็นฉบับใหม่ ไม่ทับฉบับเดิม</span></div>
+      <div><b>Approval Workflow</b><span>อนุมัติแล้วเลื่อนขั้นและแจ้งผู้เกี่ยวข้อง</span></div>
+      <div><b>Audit Trail</b><span>บันทึกผู้ทำ เวลา และค่าก่อนแก้</span></div>
     </div>
-    <h3 style="margin-top:28px">เทคโนโลยีแยกตามชั้น</h3>
-    <div class="scroll"><table class="tech" id="techTable"></table></div>
-    <p class="src"><b>ที่มา:</b> D1 ข้อ 5.4 · D4 1.3.4 · D3 ข้อ 5–6, 10.3 · W ไฟล์ <code>index-BfhAAHgi.js</code> ที่ deploy (ค่าตั้งค่า Firebase, ชื่อ collection, ตัวแปร VITE_VERCEL_*) · P <code>package.json</code> — ไม่ระบุเทคโนโลยีจากรูปลักษณ์เว็บไซต์</p>
+    <div class="grid g2" id="states"></div>
+    <details class="more"><summary>ประเภทเอกสาร 10 ชนิด และตารางที่เก็บ</summary>
+      <div class="scroll"><table class="cov stack" id="docTable"></table></div>
+      <div class="grid g2" id="statesAll" style="margin-top:14px"></div>
+      <p class="src">ชื่อสถานะตามแบบฐานข้อมูล D3 (ไม่มี Draft; Resubmitted = ฉบับใหม่) · ที่มา: D3 2, 5.15–5.34, 6, 7.2 · D4 1.3.1.6</p>
+    </details>
   </div>
 </section>
 
-<!-- ============ 09 DEMO ============ -->
+<section class="band dark" id="analytics" data-title="Learning Analytics">
+  <div class="wrap">
+    <h2>Learning Analytics 4 ขั้น ใช้เฉพาะข้อมูลในระบบ</h2>
+    <div class="la" id="laSteps"></div>
+    <div class="grid g3 shots">
+      <figure class="shot"><img src="assets/screens/student.jpg" alt="Dashboard นักศึกษา" loading="lazy"><figcaption>Dashboard นักศึกษา</figcaption></figure>
+      <figure class="shot"><img src="assets/screens/instructor.jpg" alt="Dashboard อาจารย์" loading="lazy"><figcaption>Dashboard อาจารย์ · ข้อมูลจำลองชุดเดิม</figcaption></figure>
+      <figure class="shot"><img src="assets/screens/instructor-analytics.jpg" alt="Learning Analytics อาจารย์" loading="lazy"><figcaption>Learning Analytics · ข้อมูลจำลองชุดเดิม</figcaption></figure>
+    </div>
+    <p class="warn">เอกสารยังไม่กำหนดเกณฑ์ความเสี่ยง ระบบจริงใช้ Low / Medium / High (น้ำหนัก 40/30/15/10/5 ตัดที่ 80/60) ซึ่งไม่มีในเอกสาร ต้องยืนยันก่อนใช้</p>
+    <details class="more"><summary>รายละเอียด 4 ขั้น ตัวชี้วัด Dashboard และสิ่งที่พบในระบบจริง</summary>
+      <div class="grid g2" id="laFull" style="margin-bottom:14px"></div>
+      <div class="scroll"><table class="cov stack" id="dashTable"></table></div>
+      <p class="src">ที่มา: D1 5.2.5 · D2 ส่วน LA · D3 5.36–5.37, 7.3 · D4 2.4 · W /instructor/analytics</p>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="database" data-title="ฐานข้อมูล">
+  <div class="wrap">
+    <h2>37 ตาราง 11 กลุ่ม มี projects เป็นแกนกลาง</h2>
+    <div class="kpi">
+      <div><b>37</b><span>ตาราง</span></div>
+      <div><b>83</b><span>Foreign Key</span></div>
+      <div><b>25</b><span>Enum</span></div>
+      <div><b>3NF</b><span>Normalization</span></div>
+    </div>
+    <div class="dbg" id="dbChips"></div>
+    <div class="scroll card er-wrap"><svg class="er" id="er" role="img" aria-label="ER Diagram ความสัมพันธ์หลัก"></svg></div>
+    <p class="small">ชี้ที่ตารางเพื่อดูเส้นความสัมพันธ์ · ตีนกา = หลาย · ขีดคู่ = หนึ่ง · แสดง 25 ตารางหลัก</p>
+    <details class="more"><summary>รายชื่อ 37 ตาราง ความสัมพันธ์ และการเก็บประวัติ</summary>
+      <div class="tbls" id="dbTables"></div>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="card"><h4>PK / FK</h4><p>35 ตารางใช้ id อัตโนมัติ · 2 junction ใช้ Composite PK · ประวัติลบไม่ได้ (RESTRICT)</p></div>
+        <div class="card"><h4>1:1 · 1:N</h4><p>users → students / instructors · projects → submissions · progress_evaluations → items</p></div>
+        <div class="card"><h4>M:N</h4><p>project_members · project_advisors · course_instructors · defense_committees · progress_evaluation_items</p></div>
+      </div>
+      <p class="src">ออกแบบด้วย Prisma ORM บน MySQL ลดจาก 46 เหลือ 37 ตาราง · ที่มา: D3 1–3, 5, 7, 9</p>
+    </details>
+  </div>
+</section>
+
+<section class="band dark" id="architecture" data-title="เทคโนโลยี">
+  <div class="wrap">
+    <h2>เอกสารออกแบบไว้แบบหนึ่ง ระบบจริงใช้อีกแบบ</h2>
+    <div class="vs">
+      <div><span>ตามเอกสาร</span><b>React · Node.js / Express · MySQL / Prisma</b></div>
+      <div class="ne">≠</div>
+      <div class="hl"><span>ระบบที่ deploy</span><b>React · Firebase Auth · Cloud Firestore</b></div>
+    </div>
+    <div class="scroll card arch-wrap"><svg class="arch" id="arch" viewBox="0 0 1200 492" role="img" aria-label="แผนภาพสถาปัตยกรรม"></svg></div>
+    <details class="more"><summary>เทคโนโลยีแยกตามชั้น</summary>
+      <div class="scroll"><table class="tech stack" id="techTable"></table></div>
+      <p class="src">ตรวจจากไฟล์ที่เว็บไซต์ส่งให้เบราว์เซอร์ ไม่อนุมานจากหน้าตา · ที่มา: D1 5.4 · D4 1.3.4 · D3 · W</p>
+    </details>
+  </div>
+</section>
+
 <section class="band" id="demo" data-title="สาธิตระบบ">
   <div class="wrap">
-    <h2>สาธิตหน้าจอแยกตาม 3 บทบาท</h2>
-    <div class="note">
-      <h4>แหล่งที่มาของภาพและข้อจำกัด</h4>
-      <p>ภาพทั้งหมดถ่ายจาก <b>เว็บไซต์ระบบจริง projectseminar-three.vercel.app</b> เมื่อ 17 ธ.ค. 2569 โดยเข้าด้วยปุ่ม “เข้าสู่ระบบด่วน (Demo)” ของหน้า Login ภาพไม่ได้ถูกตกแต่ง ข้อมูลในภาพเป็น <b>ข้อมูลสาธิต</b> ที่ระบบสร้างและเก็บไว้ใน localStorage ของเบราว์เซอร์ ไม่ใช่ข้อมูลนักศึกษาจริง ระหว่างใช้โหมดสาธิตไม่มีการส่งข้อมูลออกนอกเว็บไซต์ จึงยังไม่ได้ทดสอบการทำงานกับบัญชีจริงที่เก็บข้อมูลใน Cloud Firestore การทดสอบที่ทำ: เปิดทุกเมนูของ 3 บทบาท และกรอกผลตรวจรอบ 25% (ผ่าน 2 จาก 3 หัวข้อ) ระบบคำนวณ 16.67 คะแนนถูกต้อง ส่วนการบันทึกผลในโหมดสาธิตยังไม่ถูกบันทึกเมื่อกลุ่มยังไม่ได้ส่งงานรอบนั้น จึงยังไม่ได้ทดสอบวงจรส่ง–ตรวจ–แก้ไขครบ</p>
-    </div>
+    <h2>หน้าจอจริง 36 หน้า แยก 3 บทบาท</h2>
+    <p class="small">จาก projectseminar-three.vercel.app โหมดสาธิต 17 ธ.ค. 2569 · ข้อมูลในภาพเป็นข้อมูลสาธิต · ยังไม่ได้ทดสอบกับบัญชีจริง</p>
     <div class="rtabs" role="tablist" id="roleTabs" aria-label="เลือกบทบาท"></div>
     <div class="screens">
       <div class="slist" role="tablist" id="sList" aria-label="เลือกหน้าจอ"></div>
-      <div class="sd card" id="sDetail"></div>
+      <div class="sd" id="sDetail"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 10 COVERAGE ============ -->
-<section class="band" id="coverage" data-title="ความครอบคลุมของขอบเขต">
+<section class="band dark" id="coverage" data-title="ความครอบคลุมของขอบเขต">
   <div class="wrap">
-    <h2>ความครอบคลุมของขอบเขต: เอกสาร → ฟังก์ชัน → หลักฐาน</h2>
-    <p class="lead">ตารางนี้ไล่ทุกข้อขอบเขตใน D4 หัวข้อ 1.3 (ฉบับล่าสุดที่ขยายจาก D1) ไปยังฟังก์ชัน ผู้ใช้ ผลลัพธ์ และหลักฐานในเว็บไซต์ระบบจริง <b>ผลสรุปคือพบว่าพัฒนากระบวนการหลักครบ 12 ขั้นแล้ว แต่ยังสรุปไม่ได้ว่าครอบคลุมครบทุกขอบเขต</b> เพราะตรวจได้เฉพาะในโหมดสาธิต บางหน้ายังใช้ข้อมูลจำลองชุดเดิม และเทคโนโลยีฝั่งเซิร์ฟเวอร์ต่างจากเอกสาร</p>
-    <div class="legend" id="covLegend"></div>
+    <h2>พัฒนากระบวนการหลักแล้ว แต่ยังสรุปไม่ได้ว่าครบทุกขอบเขต</h2>
     <div class="sumbar" id="covBar" aria-hidden="true"></div>
-    <div class="note info"><p><b>นิยามสถานะ</b> — <b>ระบุไว้ในขอบเขต</b>: ทุกแถวในตาราง · <b>ทำงานได้จริง</b>: ทดสอบการทำงานแล้วได้ผลถูกต้อง · <b>พบว่าพัฒนาแล้ว</b>: มีหน้าจอและการทำงานในเว็บไซต์จริง (โหมดสาธิต) แต่ยังไม่ได้ทดสอบครบวงจรด้วยบัญชีจริง · <b>พบบางส่วน</b>: พบเพียงบางฟังก์ชันของข้อนั้น หรือพบในรูปแบบที่ต่างจากเอกสาร · <b>ยังตรวจสอบไม่ได้</b>: ไม่มีหลักฐานพอให้ตัดสิน · <b>ไม่พบในระบบ</b>: เปิดทุกเมนูและค้นในไฟล์ที่ deploy แล้วไม่พบ</p></div>
-    <div class="filt" id="covFilt" role="group" aria-label="กรองตามสถานะ"></div>
-    <div class="scroll"><table class="cov stack" id="covTable"></table></div>
-
-    <h3 style="margin-top:40px">ข้อสังเกตที่ต้องหารือ (ข้อมูลไม่ตรงกันระหว่างแหล่ง)</h3>
-    <p>รายการต่อไปนี้แสดงตามเอกสารต้นทาง หน้านี้ไม่ได้ตัดสินแก้ไขแทน</p>
+    <div class="legend" id="covLegend"></div>
+    <h3 class="sub">ต้องหารือ 5 เรื่อง</h3>
     <div class="issues" id="issues"></div>
+    <details class="more"><summary>ตารางไล่ทีละข้อขอบเขต (35 ข้อ)</summary>
+      <div class="filt" id="covFilt" role="group" aria-label="กรองตามสถานะ"></div>
+      <div class="scroll"><table class="cov stack" id="covTable"></table></div>
+      <p class="src">ทำงานได้จริง = ทดสอบแล้ว · พัฒนาแล้ว = พบในระบบจริงโหมดสาธิต · บางส่วน = ไม่ครบหรือต่างจากเอกสาร · ตรวจไม่ได้ = หลักฐานไม่พอ · ไม่พบ = เปิดทุกเมนูและค้นไฟล์แล้วไม่พบ</p>
+    </details>
+    <details class="more"><summary>ข้อสังเกตอื่น ๆ</summary>
+      <div class="issues" id="issuesMore"></div>
+    </details>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap grid g2">
-    <div>
-      <h4>แหล่งข้อมูลที่ใช้</h4>
-      <p>D1 แบบเสนอโครงร่างปริญญานิพนธ์ (Final-01) · D2 การวิเคราะห์ความต้องการของผู้ใช้ — อาจารย์ นักศึกษา และเจ้าหน้าที่ · D3 การออกแบบฐานข้อมูล · D4 ปริญญานิพนธ์ บทที่ 1–2 · W <a href="https://projectseminar-three.vercel.app" target="_blank" rel="noopener">projectseminar-three.vercel.app</a> (ตรวจ 17 ธ.ค. 2569 ด้วยโหมดสาธิต) · P ซอร์สโค้ด <a href="https://github.com/w-natwara/project-seminar" target="_blank" rel="noopener">w-natwara/project-seminar</a> commit ecdd9d2 (เก่ากว่าเวอร์ชันที่ deploy)</p>
-    </div>
-    <div>
-      <h4>เอกสารอ้างอิงในหลักการและเหตุผล</h4>
-      <p>Arnold &amp; Pistilli (2012) · Barker (2016) · Long &amp; Siemens (2011) · Macfadyen &amp; Dawson (2010) · Verbert et al. (2013) · ธีรวัฒน์ เสนะโห (2564) · ผกามาศ นามทอง และ จิรัฎฐา ภูบุญอบ (2562) · สมยศ โกรัมย์ (2564)</p>
-    </div>
+  <div class="wrap">
+    <p><b>แหล่งข้อมูล</b> D1 แบบเสนอโครงร่าง · D2 การวิเคราะห์ความต้องการ · D3 การออกแบบฐานข้อมูล · D4 ปริญญานิพนธ์ บทที่ 1–2 · W <a href="https://projectseminar-three.vercel.app" target="_blank" rel="noopener">projectseminar-three.vercel.app</a> · P <a href="https://github.com/w-natwara/project-seminar" target="_blank" rel="noopener">w-natwara/project-seminar</a> (ecdd9d2)</p>
   </div>
 </footer>
 
-<div class="fab">
-  <button type="button" class="lbl" id="secLbl" title="หัวข้อปัจจุบัน">ภาพรวม</button>
-  <button type="button" id="prevSec" title="หัวข้อก่อนหน้า (←)" aria-label="หัวข้อก่อนหน้า">‹</button>
-  <button type="button" id="nextSec" title="หัวข้อถัดไป (→)" aria-label="หัวข้อถัดไป">›</button>
-  <button type="button" id="toTop" title="กลับด้านบน" aria-label="กลับด้านบน">↑</button>
+<div class="fab" aria-label="ควบคุมการนำเสนอ">
+  <span class="lbl" id="secLbl"></span>
+  <button type="button" id="prevSec" aria-label="หัวข้อก่อนหน้า">‹</button>
+  <button type="button" id="nextSec" aria-label="หัวข้อถัดไป">›</button>
+  <button type="button" id="toTop" aria-label="กลับด้านบน">↑</button>
 </div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ภาพขยาย"><button type="button" id="lbX" aria-label="ปิด">✕</button><img id="lbImg" alt=""></div>
-<div class="lb" id="msg" role="dialog" aria-modal="true" aria-label="ข้อความ"><div class="card" style="max-width:420px"><p id="msgT"></p><button type="button" class="sm" id="msgX">ปิด</button></div></div>
+<div class="msg" id="msg" role="dialog" aria-modal="true" aria-labelledby="msgT"><div><p id="msgT"></p><button type="button" id="msgX">ตกลง</button></div></div>
 
 <script src="assets/app.js"></script>
 </body>

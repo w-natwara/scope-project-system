@@ -61,12 +61,14 @@ const roles = [
 ];
 const tagShort = {ok:'ทดสอบแล้ว', ui:'พัฒนาแล้ว', part:'บางส่วน', no:'ไม่พบ'};
 $('#roles').innerHTML = roles.map(r => {
-  const n = k => r.items.filter(i => i[1] === k).length;
+  const n = k => r.items.filter(i => i[1] === k).length, dev = n('ui') + n('ok');
+  const seg = [[dev, 'var(--ok)'], [n('part'), 'var(--warn)'], [n('no'), 'var(--bad)']].filter(x => x[0]).map(x => `<i style="flex:${x[0]};background:${x[1]}"></i>`).join('');
   return `<article class="card role" style="--c:${r.c}">
-  <header><h3>${r.name} <small>(${r.en})</small></h3><span class="cnt">${r.items.length}</span></header>
-  <p class="small">ฟังก์ชันตามเอกสาร · พัฒนาแล้ว ${n('ui') + n('ok')} · บางส่วน ${n('part')} · ไม่พบ ${n('no')}</p>
-  <ol>${r.items.map(i => `<li>${i[0]} ${tag(i[1], tagShort[i[1]])}</li>`).join('')}</ol>
-  ${r.foot ? `<p class="small" style="margin-top:10px">${r.foot}</p>` : ''}</article>`;
+  <div class="rh"><span class="cnt">${r.items.length}</span><div><h3>${r.name}</h3><small>${r.en} · ฟังก์ชัน</small></div></div>
+  <div class="rbar">${seg}</div>
+  <p class="rnum"><span><b>${dev}</b> พัฒนาแล้ว</span><span><b>${n('part')}</b> บางส่วน</span><span><b>${n('no')}</b> ไม่พบ</span></p>
+  <details><summary>ดูรายการฟังก์ชัน</summary><ol>${r.items.map(i => `<li>${i[0]} ${tag(i[1], tagShort[i[1]])}</li>`).join('')}</ol>
+  ${r.foot ? `<p class="small">${r.foot}</p>` : ''}</details></article>`;
 }).join('');
 
 const perm = [
@@ -167,17 +169,15 @@ const wf = [
 ];
 let wfIdx = 0;
 const wfTabs = $('#wfTabs');
-wfTabs.innerHTML = wf.map((s, i) => `<button class="tab" role="tab" id="wft${i}" aria-selected="${i === 0}" aria-controls="wfPanel" data-i="${i}"><span class="k">STEP ${i + 1}</span><span class="t">${s.t}</span></button>`).join('');
+wfTabs.innerHTML = wf.map((s, i) => `<button class="tab" role="tab" id="wft${i}" aria-selected="${i === 0}" aria-controls="wfPanel" data-i="${i}"><span class="k">${String(i + 1).padStart(2, '0')}</span><span class="t">${s.t}</span></button>`).join('');
 const drawWf = () => {
   const s = wf[wfIdx];
-  $('#wfPanel').innerHTML = `<div class="grid g2">
-    <div><h3>STEP ${wfIdx + 1}: ${s.t}</h3><p class="small">current_stage: <code>${s.st}</code></p><p>${s.why}</p><ol class="steps">${s.acts.map(a => `<li><span>${a[0]}</span>${who(a[1])}</li>`).join('')}</ol>
-    ${s.note ? `<p class="small" style="margin-top:10px">หมายเหตุ: ${s.note}</p>` : ''}</div>
-    <div class="grid" style="gap:12px;align-content:start">
-      <div class="card"><h4>ผลลัพธ์ของขั้นตอน</h4><p>${s.out}</p></div>
-      <div class="card"><h4>ตารางที่บันทึก</h4><p>${s.tb.map(t => `<code>${t}</code>`).join(' ')}</p></div>
-      <div class="card"><h4>การแจ้งเตือนที่เกี่ยวข้อง</h4><p>${s.nt.map(t => `<code>${t}</code>`).join(' ')}</p></div>
-      <div class="card"><h4>สิ่งที่พบในระบบจริง ${tag(s.p[0])}</h4><p>${s.p[1]}</p></div>
+  $('#wfPanel').innerHTML = `<div class="wfp">
+    <div><h3><span class="num">${String(wfIdx + 1).padStart(2, '0')}</span>${s.t}</h3><p class="lead">${s.why}</p><ol class="steps">${s.acts.map(a => `<li><span>${a[0]}</span>${who(a[1])}</li>`).join('')}</ol></div>
+    <div class="side">
+      <div class="out"><small>ผลลัพธ์</small><p>${s.out}</p></div>
+      <div class="live"><small>ในระบบจริง ${tag(s.p[0])}</small><p>${s.p[1]}</p></div>
+      <details class="more"><summary>ตาราง แจ้งเตือน และหมายเหตุ</summary><p class="small">current_stage: <code>${s.st}</code></p><p class="small">ตาราง: ${s.tb.map(t => `<code>${t}</code>`).join(' ')}</p><p class="small">แจ้งเตือน: ${s.nt.map(t => `<code>${t}</code>`).join(' ')}</p>${s.note ? `<p class="small">หมายเหตุ: ${s.note}</p>` : ''}</details>
     </div></div>`;
   $$('.tab', wfTabs).forEach((b, i) => b.setAttribute('aria-selected', i === wfIdx));
 };
@@ -249,7 +249,7 @@ const rounds = [
 ];
 let rdIdx = 0;
 const rdTabs = $('#rdTabs');
-rdTabs.innerHTML = rounds.map((r, i) => `<button class="rd" role="tab" id="rdt${i}" aria-selected="${i === 0}" aria-controls="rdPanel" data-i="${i}"><span class="pc">${r.p}%</span><div class="bar"><i data-w="${r.p}"></i></div><small>รอบที่ ${i + 1} · เต็ม 25 · สะสม ${25 * (i + 1)}</small></button>`).join('');
+rdTabs.innerHTML = rounds.map((r, i) => `<button class="rd" role="tab" id="rdt${i}" aria-selected="${i === 0}" aria-controls="rdPanel" data-i="${i}"><span class="pc">${r.p}%</span><div class="bar"><i data-w="${r.p}"></i></div><small>รอบ ${i + 1} · 25 คะแนน</small></button>`).join('');
 const drawRd = () => {
   const r = rounds[rdIdx];
   $('#rdPanel').innerHTML = `<div class="rdp">
@@ -338,9 +338,9 @@ const states = [
   ['RequestStatus — คำขอเปลี่ยนหัวข้อ/ที่ปรึกษา', ['PENDING', 'APPROVED | REJECTED']],
   ['ProjectStage — ขั้นตอนของโครงงาน (8 ค่า)', ['TOPIC_PROPOSAL', 'SEMINAR', 'PROPOSAL_REVIEW', 'SPECIAL_PROJECT', 'DEFENSE', 'THESIS_SUBMISSION', 'GRADE_APPROVAL', 'COMPLETED']]
 ];
-$('#states').innerHTML = states.map(s => `<div class="card"><h4>${s[0]}</h4><div class="sm-row">${s[1].map(x => `<code>${x}</code>`).join('<i>→</i>')}</div>${s[2] ? `<p class="small">${s[2]}</p>` : ''}</div>`).join('') +
-  `<div class="card"><h4>เทียบกับชื่อในโจทย์</h4><p class="small">Draft → ไม่มีในแบบ · Submitted → SUBMITTED / PENDING · Pending Review → UNDER_REVIEW / PENDING_REVIEW · Approved → APPROVED / ACCEPTED · Revision Required → REVISION_REQUIRED / RETURNED / REVISE · Resubmitted → แถวใหม่ version_no + 1 · Completed → ProjectStage COMPLETED</p></div>
-   <div class="card"><h4>สถานะที่พบในระบบจริง ${tag('ui', 'W')}</h4><div class="sm-row"><code>draft</code><i>→</i><code>pending</code><i>→</i><code>approved | rejected</code></div><p class="small">ทุกขั้นใน 12 ขั้นใช้สถานะชุดเดียว แสดงเป็น ร่าง (ยังไม่ส่ง) · รอตรวจ · อนุมัติแล้ว · ต้องแก้ไข และบันทึกประวัติ (เวลา ผู้ทำ การกระทำ) รวมการแก้ผลตรวจ ระบบจริงมีสถานะ <b>Draft</b> ซึ่งแบบฐานข้อมูล D3 ไม่มี</p></div>`;
+const stCard = s => `<div class="card"><h4>${s[0]}</h4><div class="sm-row">${s[1].map(x => `<code>${x}</code>`).join('<i>→</i>')}</div>${s[2] ? `<p class="small">${s[2]}</p>` : ''}</div>`;
+$('#states').innerHTML = `<div class="card"><h4>สถานะที่พบในระบบจริง ${tag('ui', 'W')}</h4><div class="sm-row"><code>draft</code><i>→</i><code>pending</code><i>→</i><code>approved | rejected</code></div><p class="small">ทุกขั้นใน 12 ขั้นใช้สถานะชุดเดียว แสดงเป็น ร่าง (ยังไม่ส่ง) · รอตรวจ · อนุมัติแล้ว · ต้องแก้ไข และบันทึกประวัติ (เวลา ผู้ทำ การกระทำ) รวมการแก้ผลตรวจ ระบบจริงมีสถานะ <b>Draft</b> ซึ่งแบบฐานข้อมูล D3 ไม่มี</p></div>` + stCard(states[states.length - 1]);
+$('#statesAll').innerHTML = states.slice(0, -1).map(stCard).join('') + `<div class="card"><h4>เทียบกับชื่อในโจทย์</h4><p class="small">Draft → ไม่มีในแบบ · Submitted → SUBMITTED / PENDING · Pending Review → UNDER_REVIEW / PENDING_REVIEW · Approved → APPROVED / ACCEPTED · Revision Required → REVISION_REQUIRED / RETURNED / REVISE · Resubmitted → แถวใหม่ version_no + 1 · Completed → ProjectStage COMPLETED</p></div>`;
 
 /* ---------- 06 LA ---------- */
 const la = [
@@ -349,7 +349,9 @@ const la = [
   ['Prediction', 'ใช้ตัวชี้วัดจำแนกกลุ่มผลงานดีและกลุ่มที่เสี่ยงต่อการส่งงานล่าช้าหรือไม่ผ่านเกณฑ์ บันทึกระดับ ค่าตัวชี้วัด ณ เวลาประเมิน และเหตุผล เพื่อย้อนตรวจที่มาได้', 'risk_assessments (risk_level, indicators JSON, reason) — เกณฑ์ยังต้องยืนยัน'],
   ['Dashboard & Intervention', 'แสดงผลผ่าน Dashboard ของแต่ละบทบาท อาจารย์ใช้ติดตามกลุ่มที่ต้องดูแลเป็นพิเศษและให้ข้อเสนอแนะผ่านระบบ นักศึกษาใช้ตัวชี้วัดวางแผนแก้งานและส่งให้ทันกำหนด', 'interventions (detail, status OPEN / FOLLOWING_UP / CLOSED, outcome)']
 ];
-$('#laSteps').innerHTML = la.map(l => `<div class="card"><h4>${l[0]}</h4><p>${l[1]}</p><p class="small">${l[2].split(' · ').map(x => `<code>${esc(x)}</code>`).join(' ')}</p></div>`).join('');
+const laShort = ['เก็บวันส่ง ผลตรวจรายหัวข้อ คะแนน และสถานะ', 'สรุปเป็นตัวชี้วัด: ตรงเวลา ล่าช้า หัวข้อค้าง', 'จำแนกกลุ่มที่เสี่ยงล่าช้าหรือไม่ผ่าน', 'Dashboard แต่ละบทบาท อาจารย์ช่วยเหลือผ่านระบบ'];
+$('#laSteps').innerHTML = la.map((l, i) => `<div class="card"><span class="num">${i + 1}</span><h4>${l[0]}</h4><p>${laShort[i]}</p></div>`).join('');
+$('#laFull').innerHTML = la.map(l => `<div class="card"><h4>${l[0]}</h4><p>${l[1]}</p><p class="small">${l[2].split(' · ').map(x => `<code>${esc(x)}</code>`).join(' ')}</p></div>`).join('');
 
 const dash = [
   ['Weekly Progress', 'ความก้าวหน้าตามรอบ/ช่วงเวลา (D4 1.3.1.4 “บันทึกความก้าวหน้ารายสัปดาห์”)', 'progress_entries · submissions', 'part', 'นักศึกษาส่งรายงานรายสัปดาห์ (งานที่ทำ แผนถัดไป ปัญหา) ให้อาจารย์ให้คะแนน แต่ Weekly Progress Dashboard ของอาจารย์ยังแสดงข้อมูลจำลองชุดเดิม (เต็ม 30 จาก 6 เกณฑ์)'],
@@ -526,19 +528,19 @@ const screens = {
     ['admin-reports', 'รายงาน', '/admin/reports', 'ส่งออกรายงาน', 'รายงาน 5 ชนิด ปุ่ม PDF / Excel', 'เลือกรายงาน', 'ไฟล์รายงาน (ยังไม่ได้ทดสอบ)', 'เลือกรายงาน → ส่งออก', 'ไม่มีข้อขอบเขตตรง', 'q', 'ยังไม่ได้ทดสอบการส่งออก']
   ]
 };
-const roleNames = { student: 'Student Interface · นักศึกษา', instructor: 'Instructor Interface · อาจารย์', admin: 'Admin Interface · ผู้ดูแลระบบ' };
+const roleNames = { student: 'นักศึกษา', instructor: 'อาจารย์', admin: 'ผู้ดูแลระบบ' };
 let curRole = 'student', curScr = 0;
-$('#roleTabs').innerHTML = Object.keys(screens).map(k => `<button class="chip" type="button" role="tab" aria-selected="${k === curRole}" aria-pressed="${k === curRole}" data-r="${k}">${roleNames[k]} · ${screens[k].length} หน้า</button>`).join('');
+$('#roleTabs').innerHTML = Object.keys(screens).map(k => `<button class="chip" type="button" role="tab" aria-selected="${k === curRole}" aria-pressed="${k === curRole}" data-r="${k}">${roleNames[k]} <b>${screens[k].length}</b></button>`).join('');
 const drawScr = () => {
   const list = screens[curRole];
   $('#sList').innerHTML = list.map((s, i) => `<button type="button" role="tab" aria-selected="${i === curScr}" data-i="${i}">${s[1]}</button>`).join('');
   const s = list[curScr];
-  $('#sDetail').innerHTML = `<figure class="shot" style="margin:0"><img src="assets/screens/${s[0]}.jpg" alt="ภาพหน้าจอ ${esc(s[1])}" width="1440" height="900"><figcaption>ภาพจากเว็บไซต์ระบบจริง (โหมดสาธิต ข้อมูลสาธิต) · <span class="url">${s[2]}</span> · คลิกเพื่อขยาย</figcaption></figure>
-    <h3 style="margin-top:16px">${s[1]} ${tag(s[9])}</h3>
-    <dl><dt>1. ชื่อหน้าจอ</dt><dd>${s[1]} <span class="url">${s[2]}</span></dd>
-    <dt>2. วัตถุประสงค์</dt><dd>${s[3]}</dd><dt>3. ฟังก์ชัน</dt><dd>${s[4]}</dd><dt>4. ข้อมูลรับเข้า</dt><dd>${s[5]}</dd>
-    <dt>5. ผลลัพธ์ที่แสดง</dt><dd>${s[6]}</dd><dt>6. ขั้นตอนการทำงาน</dt><dd>${s[7]}</dd><dt>7. เชื่อมโยงขอบเขต</dt><dd>${s[8]}</dd>
-    ${s[10] ? `<dt>ข้อสังเกต</dt><dd>${s[10]}</dd>` : ''}</dl>`;
+  $('#sDetail').innerHTML = `<figure class="shot" style="margin:0"><img src="assets/screens/${s[0]}.jpg" alt="ภาพหน้าจอ ${esc(s[1])}" width="1440" height="900"><figcaption><span class="url">${s[2]}</span> · ภาพจริง โหมดสาธิต · คลิกเพื่อขยาย</figcaption></figure>
+    <h3>${s[1]} ${tag(s[9])}</h3><p>${s[3]}</p>
+    <details class="more"><summary>ฟังก์ชัน ข้อมูลเข้า–ออก และขอบเขต</summary><dl><dt>เส้นทาง</dt><dd><span class="url">${s[2]}</span></dd>
+    <dt>ฟังก์ชัน</dt><dd>${s[4]}</dd><dt>ข้อมูลรับเข้า</dt><dd>${s[5]}</dd>
+    <dt>ผลลัพธ์ที่แสดง</dt><dd>${s[6]}</dd><dt>ขั้นตอน</dt><dd>${s[7]}</dd><dt>ขอบเขต</dt><dd>${s[8]}</dd>
+    ${s[10] ? `<dt>ข้อสังเกต</dt><dd>${s[10]}</dd>` : ''}</dl></details>`;
 };
 $('#roleTabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; curRole = b.dataset.r; curScr = 0; $$('#roleTabs .chip').forEach(c => { c.setAttribute('aria-pressed', c === b); c.setAttribute('aria-selected', c === b); }); drawScr(); });
 $('#sList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; curScr = +b.dataset.i; drawScr(); });
@@ -623,7 +625,9 @@ const issues = [
   ['ช่องทางแจ้งเตือน', 'D3 ข้อ 10.1 ข้อ 11 เก็บเฉพาะแจ้งเตือนในระบบ (in-app) แต่หน้าตั้งค่าของอาจารย์ในระบบจริงมีตัวเลือก “แจ้งเตือนผ่านอีเมล”'],
   ['ประเด็นที่ D3 ระบุว่าต้องยืนยันกับอาจารย์ที่ปรึกษา', 'อาจารย์ที่ปรึกษาร่วม (ระบบจริงรองรับแล้ว) · เกรดรายบุคคลหรือรายกลุ่ม · รายชื่อผู้ยื่นขอจบ · จำนวนวันที่ถือว่า “สถานะค้าง” และ “ใกล้ถึงกำหนด” · ประเภทโครงงาน (ระบบจริงใช้ 5 ตัวเลือกคงที่)']
 ];
-$('#issues').innerHTML = issues.map((s, i) => `<details${i < 3 ? ' open' : ''}><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
+const issueHtml = (s, i) => `<details class="iss"><summary><span class="num">${String(i + 1).padStart(2, '0')}</span>${s[0]}</summary><p>${s[1]}</p></details>`;
+$('#issues').innerHTML = issues.slice(0, 5).map(issueHtml).join('');
+$('#issuesMore').innerHTML = issues.slice(5).map((x, i) => issueHtml(x, i + 5)).join('');
 
 /* ---------- navigation, presentation, misc ---------- */
 const secs = $$('main > section');
@@ -669,7 +673,7 @@ $('#presBtn').addEventListener('click', () => {
   document.body.classList.toggle('pres', on);
   document.documentElement.classList.toggle('pres-snap', on);
   $('#presBtn').setAttribute('aria-pressed', on);
-  $('#presBtn').textContent = on ? '■ ออกจากโหมดนำเสนอ' : '▶ โหมดนำเสนอ';
+  $('#presBtn').textContent = on ? '■ ออก' : '▶ นำเสนอ';
   if (on) { try { localStorage.setItem('tsp-pres', '1'); } catch (_) {} msg('โหมดนำเสนอ: ใช้ปุ่ม ‹ › มุมขวาล่าง หรือปุ่มลูกศรซ้าย/ขวา เพื่อเปลี่ยนหัวข้อ'); }
   else { try { localStorage.removeItem('tsp-pres'); } catch (_) {} }
 });
@@ -696,7 +700,7 @@ $('#lb').addEventListener('click', e => { if (e.target.id === 'lb') $('#lb').cla
 /* gentle reveal (content is visible without it) + round bars */
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } }), { threshold: .12 });
-  $$('.card, .principles div, .kpi div').forEach(el => io.observe(el));
+  $$('.card, .kpi div, .kpis div, .objs div, .trio div, .track li, .concepts div').forEach(el => io.observe(el));
   const barIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { $$('.rd .bar i').forEach(i => i.style.width = i.dataset.w + '%'); barIO.disconnect(); } }), { threshold: .3 });
   barIO.observe(rdTabs);
 } else { $$('.rd .bar i').forEach(i => i.style.width = i.dataset.w + '%'); }

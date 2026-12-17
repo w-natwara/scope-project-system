@@ -639,13 +639,14 @@ const setCur = i => {
   cur = i;
   const id = navFor(secs[i].id);
   navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  const ns = document.getElementById('navSel'); if (ns && ns.options.length) ns.value = id;
   const k = navLinks.findIndex(a => a.getAttribute('href') === '#' + id);
   $('#secLbl').textContent = `${k + 1}/${navLinks.length} · ${secs[i].dataset.title}`;
   const on = navLinks[k], nav = $('#nav');
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2, behavior: 'auto' });
 };
 const onScroll = () => {
-  const y = scrollY + 130;
+  const y = scrollY + document.querySelector('.top').offsetHeight + 60;
   let i = 0; secs.forEach((s, k) => { if (s.offsetTop <= y) i = k; });
   if (i !== cur) setCur(i);
   const h = document.documentElement.scrollHeight - innerHeight;
@@ -653,6 +654,15 @@ const onScroll = () => {
   $('#toTop').classList.toggle('show', scrollY > 600);
 };
 addEventListener('scroll', onScroll, { passive: true });
+/* header height -> scroll offset; tabs scroll explicitly (no hash jump) */
+const top = $('.top'), setHdr = () => { const h = top.offsetHeight; document.documentElement.style.setProperty('--hdr', h + 'px'); };
+setHdr(); new ResizeObserver(setHdr).observe(top);
+const goTo = id => { const s = document.getElementById(id); if (s) s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+$('#nav').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); goTo(a.getAttribute('href').slice(1)); });
+$('.brand').addEventListener('click', e => { e.preventDefault(); goTo('overview'); });
+const navSel = $('#navSel');
+navSel.innerHTML = navLinks.map(a => `<option value="${a.getAttribute('href').slice(1)}">${esc(a.textContent)}</option>`).join('');
+navSel.addEventListener('change', () => goTo(navSel.value));
 setCur(0); onScroll();
 const go = d => { const i = Math.max(0, Math.min(secs.length - 1, cur + d)); secs[i].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
 $('#prevSec').addEventListener('click', () => go(-1));

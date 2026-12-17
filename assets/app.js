@@ -592,7 +592,7 @@ const cov = [
 ];
 let covF = null;
 const covRows = cov.filter(r => r[0] !== 'g');
-$('#covLegend').innerHTML = Object.entries(COV).map(([k, v]) => `<span class="tag" style="background:${v[0]}1f;color:${v[0]}">${v[1]} · ${covRows.filter(r => r[5] === k).length}</span>`).join('') + `<span class="tag t-doc">ระบุไว้ในขอบเขต · ${covRows.length}</span>`;
+$('#covLegend').innerHTML = Object.entries(COV).map(([k, v]) => `<span class="tag" style="background:${v[0]};color:#fff;text-shadow:0 1px 2px #0006">${v[1]} · ${covRows.filter(r => r[5] === k).length}</span>`).join('') + `<span class="tag t-doc">ระบุไว้ในขอบเขต · ${covRows.length}</span>`;
 $('#covBar').innerHTML = Object.entries(COV).map(([k, v]) => { const n = covRows.filter(r => r[5] === k).length; return n ? `<div style="flex:${n};background:${v[0]}" title="${v[1]} ${n}">${n}</div>` : ''; }).join('');
 $('#covFilt').innerHTML = `<button class="chip" type="button" aria-pressed="true" data-f="">ทั้งหมด</button>` + Object.entries(COV).map(([k, v]) => `<button class="chip" type="button" aria-pressed="false" data-f="${k}">${v[1]}</button>`).join('');
 const drawCov = () => {
@@ -640,7 +640,8 @@ const setCur = i => {
   navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
   const k = navLinks.findIndex(a => a.getAttribute('href') === '#' + id);
   $('#secLbl').textContent = `${k + 1}/${navLinks.length} · ${secs[i].dataset.title}`;
-  const on = navLinks[k]; if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const on = navLinks[k], nav = $('#nav');
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2, behavior: 'auto' });
 };
 const onScroll = () => {
   const y = scrollY + 130;
@@ -661,7 +662,7 @@ addEventListener('keydown', e => {
   if (e.target.closest('input,select,textarea,[role=tablist]') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight' || (document.body.classList.contains('pres') && e.key === 'PageDown')) { e.preventDefault(); go(1); }
   else if (e.key === 'ArrowLeft' || (document.body.classList.contains('pres') && e.key === 'PageUp')) { e.preventDefault(); go(-1); }
-  else if (e.key === 'Escape') { $('#lb').classList.remove('open'); $('#msg').classList.remove('open'); }
+  else if (e.key === 'Escape') { const o = $('#lb.open, #msg.open'); if (o) o.classList.remove('open'); else if (document.body.classList.contains('pres')) $('#presBtn').click(); }
 });
 
 const msg = t => { $('#msgT').textContent = t; $('#msg').classList.add('open'); $('#msgX').focus(); };
@@ -669,11 +670,12 @@ $('#msgX').addEventListener('click', () => $('#msg').classList.remove('open'));
 $('#msg').addEventListener('click', e => { if (e.target.id === 'msg') $('#msg').classList.remove('open'); });
 
 $('#presBtn').addEventListener('click', () => {
-  const on = !document.body.classList.contains('pres');
+  const on = !document.body.classList.contains('pres'), keep = secs[cur];
   document.body.classList.toggle('pres', on);
   document.documentElement.classList.toggle('pres-snap', on);
   $('#presBtn').setAttribute('aria-pressed', on);
-  $('#presBtn').textContent = on ? '■ ออก' : '▶ นำเสนอ';
+  $('#presBtn').textContent = on ? '■ ออกจากโหมดนำเสนอ' : '▶ นำเสนอ';
+  keep.scrollIntoView({ behavior: 'auto' });
   if (on) { try { localStorage.setItem('tsp-pres', '1'); } catch (_) {} msg('โหมดนำเสนอ: ใช้ปุ่ม ‹ › มุมขวาล่าง หรือปุ่มลูกศรซ้าย/ขวา เพื่อเปลี่ยนหัวข้อ'); }
   else { try { localStorage.removeItem('tsp-pres'); } catch (_) {} }
 });
